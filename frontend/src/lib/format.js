@@ -1,7 +1,7 @@
 // Locale helpers. Arabic uses Western digits (0-9) and short numeric dates.
 export function localeTag(lang) {
   if (lang === 'fr') return 'fr-FR'
-  if (lang === 'ar') return 'ar-MA-u-nu-latn'
+  if (lang === 'ar') return 'ar-u-nu-latn'
   return 'en-GB'
 }
 

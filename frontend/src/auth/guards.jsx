@@ -13,10 +13,10 @@ export function FullPageSpinner() {
 
 /** Signed-in users only. Forces the password change screen first. */
 export function RequireAuth({ children }) {
-  const { user, loading } = useAuth()
+  const { user, loading, expired } = useAuth()
   const location = useLocation()
   if (loading) return <FullPageSpinner />
-  if (!user) return <Navigate to="/login" replace state={{ from: location.pathname + location.search }} />
+  if (!user) return <Navigate to="/login" replace state={{ from: location.pathname + location.search, expired }} />
   if (user.must_change_password && location.pathname !== '/change-password') {
     return <Navigate to="/change-password" replace />
   }

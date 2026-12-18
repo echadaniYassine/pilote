@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { Outlet } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '../auth/context.js'
 import DemoBanner from '../components/DemoBanner.jsx'
@@ -12,6 +11,7 @@ import Dialog from '../components/Dialog.jsx'
 import { IconButton } from '../components/Button.jsx'
 import SideNav from './SideNav.jsx'
 import SkipLink from './SkipLink.jsx'
+import PageOutlet from './PageOutlet.jsx'
 import useNavCounts from './useNavCounts.js'
 import { ADMIN_NAV, STAFF_NAV, visibleItems } from './nav.js'
 
@@ -60,7 +60,7 @@ export default function StaffLayout() {
             </div>
           </header>
           <main id="main" tabIndex={-1} className="flex-1 px-4 py-6 outline-none lg:px-7">
-            <Outlet />
+            <PageOutlet />
           </main>
         </div>
       </div>

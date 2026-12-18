@@ -17,6 +17,9 @@ export function dirFor(lang) {
 }
 
 function initialLanguage() {
+  // A shared link can force the language: /dashboard?lang=ar
+  const fromUrl = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('lang') : null
+  if (LANGUAGES.some((l) => l.code === fromUrl)) return fromUrl
   try {
     const saved = localStorage.getItem(KEY)
     if (LANGUAGES.some((l) => l.code === saved)) return saved

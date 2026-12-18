@@ -6,6 +6,7 @@ import i18n from '../i18n/index.js'
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [expired, setExpired] = useState(false)
 
   const refresh = useCallback(async () => {
     try {
@@ -33,7 +34,11 @@ export function AuthProvider({ children }) {
   }, [])
 
   useEffect(() => {
-    const onUnauth = () => setUser(null)
+    const onUnauth = () =>
+      setUser((current) => {
+        if (current) setExpired(true)
+        return null
+      })
     window.addEventListener('pilote:unauthenticated', onUnauth)
     return () => window.removeEventListener('pilote:unauthenticated', onUnauth)
   }, [])
@@ -42,6 +47,7 @@ export function AuthProvider({ children }) {
     await ensureCsrf()
     const res = await api.post('/login', { email, password, remember: !!remember })
     const next = res?.user ?? null
+    setExpired(false)
     setUser(next)
     return next
   }, [])
@@ -72,6 +78,6 @@ export function AuthProvider({ children }) {
     [user],
   )
 
-  const value = useMemo(() => ({ user, loading, login, logout, refresh, setUser, can }), [user, loading, login, logout, refresh, can])
+  const value = useMemo(() => ({ user, loading, expired, login, logout, refresh, setUser, can }), [user, loading, expired, login, logout, refresh, can])
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }

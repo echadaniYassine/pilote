@@ -1,3 +1,4 @@
+import { lazy } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router'
 import { AuthProvider } from './auth/AuthContext.jsx'
 import { ByRole, GuestOnly, RequireAuth, RequirePermission } from './auth/guards.jsx'
@@ -9,28 +10,34 @@ import ForgotPassword from './pages/auth/ForgotPassword.jsx'
 import ResetPassword from './pages/auth/ResetPassword.jsx'
 import Home from './pages/Home.jsx'
 import NotFound from './pages/NotFound.jsx'
-import Students from './pages/staff/Students.jsx'
-import StudentDetail from './pages/staff/StudentDetail.jsx'
-import StudentDocuments from './pages/student/Documents.jsx'
-import StudentPayments from './pages/student/Payments.jsx'
-import PaymentsQueue from './pages/staff/PaymentsQueue.jsx'
-import Vehicles from './pages/staff/Vehicles.jsx'
-import Planner from './pages/staff/Planner.jsx'
-import StudentLessons from './pages/student/Lessons.jsx'
-import StudentDashboard from './pages/student/Dashboard.jsx'
-import StudentExams from './pages/student/Exams.jsx'
-import AdminDashboard from './pages/staff/AdminDashboard.jsx'
-import Exams from './pages/staff/Exams.jsx'
-import Certificates from './pages/staff/Certificates.jsx'
-import StaffSupport from './pages/staff/Support.jsx'
-import Users from './pages/staff/Users.jsx'
-import Settings from './pages/staff/Settings.jsx'
-import Permissions from './pages/staff/Permissions.jsx'
-import AuditLog from './pages/staff/AuditLog.jsx'
-import StudentCertificate from './pages/student/Certificate.jsx'
-import StudentSupport from './pages/student/Support.jsx'
+
+// Screens are loaded on demand: a student never downloads the staff screens.
+const StudentDashboard = lazy(() => import('./pages/student/Dashboard.jsx'))
+const StudentDocuments = lazy(() => import('./pages/student/Documents.jsx'))
+const StudentPayments = lazy(() => import('./pages/student/Payments.jsx'))
+const StudentLessons = lazy(() => import('./pages/student/Lessons.jsx'))
+const StudentExams = lazy(() => import('./pages/student/Exams.jsx'))
+const StudentCertificate = lazy(() => import('./pages/student/Certificate.jsx'))
+const StudentSupport = lazy(() => import('./pages/student/Support.jsx'))
+const AdminDashboard = lazy(() => import('./pages/staff/AdminDashboard.jsx'))
+const Students = lazy(() => import('./pages/staff/Students.jsx'))
+const StudentDetail = lazy(() => import('./pages/staff/StudentDetail.jsx'))
+const PaymentsQueue = lazy(() => import('./pages/staff/PaymentsQueue.jsx'))
+const Planner = lazy(() => import('./pages/staff/Planner.jsx'))
+const Vehicles = lazy(() => import('./pages/staff/Vehicles.jsx'))
+const Exams = lazy(() => import('./pages/staff/Exams.jsx'))
+const Certificates = lazy(() => import('./pages/staff/Certificates.jsx'))
+const StaffSupport = lazy(() => import('./pages/staff/Support.jsx'))
+const Users = lazy(() => import('./pages/staff/Users.jsx'))
+const Settings = lazy(() => import('./pages/staff/Settings.jsx'))
+const Permissions = lazy(() => import('./pages/staff/Permissions.jsx'))
+const AuditLog = lazy(() => import('./pages/staff/AuditLog.jsx'))
 
 const VIEW_STUDENTS = ['students.view_all', 'students.view_own']
+
+function Staff({ any, children }) {
+  return <ByRole staff={<RequirePermission any={any}>{children}</RequirePermission>} />
+}
 
 export function AppRoutes() {
   return (
@@ -42,21 +49,21 @@ export function AppRoutes() {
       <Route element={<RequireAuth><AppShell /></RequireAuth>}>
         <Route index element={<Home />} />
         <Route path="dashboard" element={<ByRole student={<StudentDashboard />} staff={<RequirePermission any={['dashboard.view']}><AdminDashboard /></RequirePermission>} />} />
-        <Route path="exams" element={<ByRole student={<StudentExams />} staff={<RequirePermission any={['exams.record']}><Exams /></RequirePermission>} />} />
-        <Route path="students" element={<ByRole staff={<RequirePermission any={VIEW_STUDENTS}><Students /></RequirePermission>} />} />
-        <Route path="students/:id" element={<ByRole staff={<RequirePermission any={VIEW_STUDENTS}><StudentDetail /></RequirePermission>} />} />
+        <Route path="students" element={<Staff any={VIEW_STUDENTS}><Students /></Staff>} />
+        <Route path="students/:id" element={<Staff any={VIEW_STUDENTS}><StudentDetail /></Staff>} />
         <Route path="documents" element={<ByRole student={<StudentDocuments />} />} />
         <Route path="payments" element={<ByRole student={<StudentPayments />} staff={<RequirePermission any={['payments.verify', 'payments.record']}><PaymentsQueue /></RequirePermission>} />} />
         <Route path="lessons" element={<ByRole student={<StudentLessons />} />} />
-        <Route path="planner" element={<ByRole staff={<RequirePermission any={['schedule.view_all', 'schedule.view_own']}><Planner /></RequirePermission>} />} />
-        <Route path="vehicles" element={<ByRole staff={<RequirePermission any={['vehicles.manage']}><Vehicles /></RequirePermission>} />} />
+        <Route path="planner" element={<Staff any={['schedule.view_all', 'schedule.view_own']}><Planner /></Staff>} />
+        <Route path="vehicles" element={<Staff any={['vehicles.manage']}><Vehicles /></Staff>} />
+        <Route path="exams" element={<ByRole student={<StudentExams />} staff={<RequirePermission any={['exams.record']}><Exams /></RequirePermission>} />} />
         <Route path="certificate" element={<ByRole student={<StudentCertificate />} />} />
-        <Route path="certificates" element={<ByRole staff={<RequirePermission any={['certificates.generate']}><Certificates /></RequirePermission>} />} />
+        <Route path="certificates" element={<Staff any={['certificates.generate']}><Certificates /></Staff>} />
         <Route path="support" element={<ByRole student={<StudentSupport />} staff={<RequirePermission any={['tickets.answer']}><StaffSupport /></RequirePermission>} />} />
-        <Route path="users" element={<ByRole staff={<RequirePermission any={['users.manage']}><Users /></RequirePermission>} />} />
-        <Route path="settings" element={<ByRole staff={<RequirePermission any={['settings.edit']}><Settings /></RequirePermission>} />} />
-        <Route path="permissions" element={<ByRole staff={<RequirePermission any={['permissions.manage']}><Permissions /></RequirePermission>} />} />
-        <Route path="audit" element={<ByRole staff={<RequirePermission any={['audit.view']}><AuditLog /></RequirePermission>} />} />
+        <Route path="users" element={<Staff any={['users.manage']}><Users /></Staff>} />
+        <Route path="settings" element={<Staff any={['settings.edit']}><Settings /></Staff>} />
+        <Route path="permissions" element={<Staff any={['permissions.manage']}><Permissions /></Staff>} />
+        <Route path="audit" element={<Staff any={['audit.view']}><AuditLog /></Staff>} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

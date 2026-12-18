@@ -39,9 +39,9 @@ export default function StudentLessons() {
   const hours = me.student?.hours
   const practiceLeft = hours ? Math.max(0, hours.practice_required - hours.practice_done) : null
 
-  const all = listOf(lessons.data)
+  const all = [...listOf(lessons.data)].sort((a, b) => new Date(a.starts_at) - new Date(b.starts_at))
   const now = useNow()
-  const upcoming = all.filter((l) => new Date(l.ends_at) >= now && !['cancelled'].includes(l.status))
+  const upcoming = all.filter((l) => new Date(l.ends_at) >= now && l.status !== 'cancelled')
   const past = all.filter((l) => new Date(l.ends_at) < now || l.status === 'cancelled').reverse()
 
   return (

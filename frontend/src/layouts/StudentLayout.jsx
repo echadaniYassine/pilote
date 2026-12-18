@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from 'react-router'
+import { NavLink } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '../auth/context.js'
 import DemoBanner from '../components/DemoBanner.jsx'
@@ -12,6 +12,7 @@ import cx from '../components/cx.js'
 import SupportButton from '../pages/student/SupportButton.jsx'
 import SideNav from './SideNav.jsx'
 import SkipLink from './SkipLink.jsx'
+import PageOutlet from './PageOutlet.jsx'
 import { STUDENT_NAV } from './nav.js'
 
 export default function StudentLayout() {
@@ -55,7 +56,7 @@ export default function StudentLayout() {
             </div>
           </header>
           <main id="main" tabIndex={-1} className="mx-auto w-full max-w-3xl flex-1 px-4 pt-4 pb-32 outline-none md:px-8 md:pt-6 md:pb-12">
-            <Outlet />
+            <PageOutlet />
           </main>
         </div>
       </div>
