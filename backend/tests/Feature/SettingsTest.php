@@ -1,6 +1,5 @@
 <?php
 
-use App\Models\LicenceType;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 
@@ -8,7 +7,7 @@ dataset('roles', ['admin', 'secretary', 'instructor', 'student']);
 
 it('lets every signed-in user read settings and licence types', function (string $role) {
     actingAsRole($role);
-    licence("A");
+    licence('A');
 
     $this->getJson('/api/settings')->assertOk()
         ->assertJsonPath('channels', ['email' => true, 'sms' => false, 'whatsapp' => false])

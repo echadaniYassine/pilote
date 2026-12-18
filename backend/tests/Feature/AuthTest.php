@@ -1,6 +1,8 @@
 <?php
 
-use App\Models\User;
+use Illuminate\Contracts\Debug\ExceptionHandler;
+use Illuminate\Http\Request;
+use Illuminate\Session\TokenMismatchException;
 use Illuminate\Support\Facades\Hash;
 
 it('logs in with valid credentials and returns the user resource', function () {
@@ -119,17 +121,42 @@ it('serves the spa index for non-api paths, and 404 when the build is missing', 
     $index = $dir.'/index.html';
     $existed = is_file($index);
 
-    if (! $existed) {
-        $this->get('/reset-password?token=abc')->assertNotFound();
-        @mkdir($dir, 0777, true);
-        file_put_contents($index, '<!doctype html><title>Pilote</title>');
-    }
+    try {
+        if (! $existed) {
+            $this->get('/reset-password?token=abc')->assertNotFound();
+            @mkdir($dir, 0777, true);
+            file_put_contents($index, '<!doctype html><title>Pilote</title>');
+        }
 
-    $this->get('/students/12')->assertOk()->assertHeader('Content-Type', 'text/html; charset=UTF-8');
-    $this->getJson('/api/nothing-here')->assertNotFound();
-
-    if (! $existed) {
-        unlink($index);
-        @rmdir($dir);
+        $this->get('/students/12')->assertOk()->assertHeader('Content-Type', 'text/html; charset=UTF-8');
+        $this->getJson('/api/nothing-here')->assertNotFound();
+    } finally {
+        if (! $existed) {
+            @unlink($index);
+            @rmdir($dir);
+        }
     }
+});
+
+it('answers a csrf failure with 419 and the json error shape', function () {
+    $e = new TokenMismatchException('CSRF token mismatch.');
+    $response = app(ExceptionHandler::class)->render(
+        Request::create('/api/tickets', 'POST', server: ['HTTP_ACCEPT' => 'application/json']), $e
+    );
+
+    expect($response->getStatusCode())->toBe(419)
+        ->and(json_decode($response->getContent(), true))->toBe(['message' => 'Your session has expired. Please reload the page.']);
+});
+
+it('does not leak model names on 404', function () {
+    actingAsRole('admin');
+
+    $this->getJson('/api/students/999999')->assertNotFound()->assertExactJson(['message' => 'Not found.']);
+});
+
+it('localizes the generic 403 message', function () {
+    actingAsRole('student');
+
+    $this->withHeader('Accept-Language', 'fr')->getJson('/api/users')
+        ->assertForbidden()->assertExactJson(['message' => 'Vous n’avez pas le droit de faire cette action.']);
 });

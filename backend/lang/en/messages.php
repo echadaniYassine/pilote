@@ -7,6 +7,7 @@ return [
         'not_found' => 'Not found.',
         'throttled' => 'Too many attempts. Please try again in a minute.',
         'http' => 'Request failed (:status).',
+        'csrf' => 'Your session has expired. Please reload the page.',
         'server' => 'Something went wrong on the server.',
     ],
     'auth' => [

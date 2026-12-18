@@ -6,8 +6,8 @@ use App\Models\Lesson;
 use App\Models\User;
 use App\Models\Vehicle;
 use App\Notifications\LessonApproved;
-use App\Services\Notifier;
 use App\Services\LessonScheduler;
+use App\Services\Notifier;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 

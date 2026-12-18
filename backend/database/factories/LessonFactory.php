@@ -4,6 +4,7 @@ namespace Database\Factories;
 
 use App\Models\Lesson;
 use App\Models\Student;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /** @extends Factory<Lesson> */
@@ -27,7 +28,7 @@ class LessonFactory extends Factory
     {
         return $this->state([
             'starts_at' => $start,
-            'ends_at' => \Carbon\Carbon::instance($start)->addMinutes($minutes),
+            'ends_at' => Carbon::instance($start)->addMinutes($minutes),
             'duration_minutes' => $minutes,
         ]);
     }

@@ -215,3 +215,14 @@ it('renders the notification email in the user language', function () {
     expect($mail->subject)->toBe('Reste à payer')
         ->and($mail->introLines[0])->toBe('Il vous reste 1 500.00 MAD à payer.');
 });
+
+it('really sends the email through the mailer', function () {
+    $user = userWithRole('student', ['locale' => 'ar']);
+
+    $user->notify(new BalanceReminder(1000));
+
+    $sent = app('mailer')->getSymfonyTransport()->messages();
+    expect($sent)->toHaveCount(1)
+        ->and($sent->first()->getOriginalMessage()->getSubject())->toBe('المبلغ المتبقي')
+        ->and($user->notifications()->count())->toBe(1);
+});

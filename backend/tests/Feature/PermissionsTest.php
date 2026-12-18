@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\AuditLog;
+use App\Models\Payment;
 use App\Support\Permissions;
 use Spatie\Permission\Models\Role;
 
@@ -58,7 +59,7 @@ it('can remove a permission from a role', function () {
     $this->putJson('/api/roles/secretary/permissions', ['permissions' => $permissions])->assertOk();
 
     $this->actingAs($secretary->fresh());
-    $payment = \App\Models\Payment::factory()->create();
+    $payment = Payment::factory()->create();
     $this->postJson("/api/payments/{$payment->id}/verify", ['status' => 'valid'])->assertForbidden();
 });
 

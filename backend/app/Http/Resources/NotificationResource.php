@@ -5,8 +5,9 @@ namespace App\Http\Resources;
 use App\Notifications\NotificationText;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Notifications\DatabaseNotification;
 
-/** @mixin \Illuminate\Notifications\DatabaseNotification */
+/** @mixin DatabaseNotification */
 class NotificationResource extends JsonResource
 {
     public function toArray(Request $request): array

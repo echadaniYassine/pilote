@@ -1,6 +1,5 @@
 <?php
 
-use App\Models\LicenceType;
 use App\Models\Student;
 use App\Models\User;
 
@@ -83,7 +82,7 @@ it('returns the signed-in student file on /me/student', function () {
 it('returns 404 on /me/student for staff', function () {
     actingAsRole('secretary');
 
-    $this->getJson('/api/me/student')->assertNotFound();
+    $this->getJson('/api/me/student')->assertNotFound()->assertJsonPath('message', 'This account has no student file.');
 });
 
 it('searches students by name, cin and email', function () {

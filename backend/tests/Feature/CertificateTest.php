@@ -1,5 +1,6 @@
 <?php
 
+use App\Actions\Certificates\CheckCertificateEligibilityAction;
 use App\Models\AuditLog;
 use App\Models\Document;
 use App\Models\Lesson;
@@ -7,6 +8,7 @@ use App\Models\Student;
 use App\Services\SettingsService;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use Spatie\Permission\Models\Role;
 
 /** A student who finished every required hour (B: 20 + 20) with a complete file. */
 function eligibleStudent(?Student $student = null): Student
@@ -74,7 +76,7 @@ it('renders the template with the demo line, settings and images', function () {
 
     $student = eligibleStudent();
     $html = view('certificates.attestation', [
-        'data' => app(\App\Actions\Certificates\CheckCertificateEligibilityAction::class)->execute($student)['data'],
+        'data' => app(CheckCertificateEligibilityAction::class)->execute($student)['data'],
         'logo' => 'data:image/png;base64,xx',
         'signature' => null,
     ])->render();
@@ -97,7 +99,7 @@ it('lets a student download his own certificate when eligible', function () {
 it('refuses the certificate when the role lost certificates.generate', function () {
     $user = actingAsRole('student');
     eligibleStudent($user->studentProfile);
-    \Spatie\Permission\Models\Role::findByName('student', 'web')->revokePermissionTo('certificates.generate');
+    Role::findByName('student', 'web')->revokePermissionTo('certificates.generate');
 
     $this->get("/api/students/{$user->studentProfile->id}/certificate/pdf")->assertForbidden();
 });

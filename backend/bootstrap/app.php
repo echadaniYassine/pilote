@@ -5,11 +5,13 @@ use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Database\RecordsNotFoundException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\Request;
+use Illuminate\Session\TokenMismatchException;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
@@ -35,35 +37,36 @@ return Application::configure(basePath: dirname(__DIR__))
         );
 
         // One JSON error shape for the API: { message, errors? }.
+        // Callbacks receive the prepared exception: authorization, missing models and CSRF
+        // failures arrive as HTTP exceptions with the original one as "previous".
         $exceptions->render(function (Throwable $e, Request $request) {
             if (! ($request->is('api/*') || $request->expectsJson()) || $e instanceof ValidationException) {
                 return null;
             }
 
-            $headers = [];
-
             if ($e instanceof AuthenticationException) {
-                [$status, $message] = [401, __('messages.errors.unauthenticated')];
-            } elseif ($e instanceof AuthorizationException) {
-                $custom = $e->getMessage() !== 'This action is unauthorized.' ? $e->getMessage() : null;
-                [$status, $message] = [$e->status() ?? 403, $custom ?: __('messages.errors.forbidden')];
-            } elseif ($e instanceof ModelNotFoundException || $e instanceof NotFoundHttpException) {
-                [$status, $message] = [404, __('messages.errors.not_found')];
-            } elseif ($e instanceof ThrottleRequestsException) {
-                [$status, $message, $headers] = [429, __('messages.errors.throttled'), $e->getHeaders()];
-            } elseif ($e instanceof HttpExceptionInterface) {
-                $status = $e->getStatusCode();
-                $message = $e->getMessage() ?: __('messages.errors.http', ['status' => $status]);
-                $headers = $e->getHeaders();
-                if ($status === 403 && $e->getMessage() === 'This action is unauthorized.') {
-                    $message = __('messages.errors.forbidden');
-                }
-            } elseif (config('app.debug')) {
-                return null;
-            } else {
-                [$status, $message] = [500, __('messages.errors.server')];
+                return response()->json(['message' => __('messages.errors.unauthenticated')], 401);
             }
 
-            return response()->json(['message' => $message], $status, $headers);
+            if (! $e instanceof HttpExceptionInterface) {
+                return config('app.debug') ? null : response()->json(['message' => __('messages.errors.server')], 500);
+            }
+
+            $status = $e->getStatusCode();
+            $previous = $e->getPrevious();
+            $text = $e->getMessage();
+
+            $message = match (true) {
+                $e instanceof ThrottleRequestsException => __('messages.errors.throttled'),
+                $previous instanceof TokenMismatchException => __('messages.errors.csrf'),
+                $previous instanceof ModelNotFoundException, $previous instanceof RecordsNotFoundException => __('messages.errors.not_found'),
+                $previous instanceof AuthorizationException => $text !== 'This action is unauthorized.' && $text !== '' ? $text : __('messages.errors.forbidden'),
+                $status === 403 && ($text === '' || $text === 'This action is unauthorized.') => __('messages.errors.forbidden'),
+                $e instanceof NotFoundHttpException && ($text === '' || str_starts_with($text, 'The route')) => __('messages.errors.not_found'),
+                $text !== '' => $text,
+                default => __('messages.errors.http', ['status' => $status]),
+            };
+
+            return response()->json(['message' => $message], $status, $e->getHeaders());
         });
     })->create();

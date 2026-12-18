@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\LicenceType;
+use App\Models\Student;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -13,7 +15,7 @@ function userWithRole(string $role, array $attributes = []): User
 {
     if ($role === 'student') {
         $user = User::factory()->create($attributes);
-        \App\Models\Student::factory()->for($user)->create();
+        Student::factory()->for($user)->create();
 
         return $user->assignRole('student');
     }
@@ -30,14 +32,14 @@ function actingAsRole(string $role): User
 }
 
 /** A student file for a fresh student user. */
-function makeStudent(array $attributes = []): \App\Models\Student
+function makeStudent(array $attributes = []): Student
 {
-    return \App\Models\Student::factory()->create($attributes);
+    return Student::factory()->create($attributes);
 }
 
 /** The licence type with this code, created with demo values if missing. */
-function licence(string $code = 'B'): \App\Models\LicenceType
+function licence(string $code = 'B'): LicenceType
 {
-    return \App\Models\LicenceType::query()->where('code', $code)->first()
-        ?? \App\Models\LicenceType::factory()->{strtolower($code)}()->create();
+    return LicenceType::query()->where('code', $code)->first()
+        ?? LicenceType::factory()->{strtolower($code)}()->create();
 }

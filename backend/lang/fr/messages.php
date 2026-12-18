@@ -7,6 +7,7 @@ return [
         'not_found' => 'Introuvable.',
         'throttled' => 'Trop de tentatives. Réessayez dans une minute.',
         'http' => 'La requête a échoué (:status).',
+        'csrf' => 'Votre session a expiré. Veuillez recharger la page.',
         'server' => 'Une erreur est survenue sur le serveur.',
     ],
     'auth' => [
