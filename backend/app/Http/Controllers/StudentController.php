@@ -24,6 +24,7 @@ class StudentController extends Controller
         $students = Student::query()
             ->with(self::WITH)
             ->withPaid()
+            ->withHours()
             ->visibleTo($request->user())
             ->search($request->query('q'))
             ->when($request->query('status'), fn ($q, $status) => $q->where('status', $status))

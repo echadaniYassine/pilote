@@ -2,11 +2,14 @@
 
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\DocumentController;
+use App\Http\Controllers\InstructorController;
+use App\Http\Controllers\LessonController;
 use App\Http\Controllers\LicenceTypeController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\VehicleController;
 use Illuminate\Support\Facades\Route;
 
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
@@ -21,6 +24,7 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
 
     // Users and staff
     Route::apiResource('users', UserController::class)->except('show');
+    Route::get('/instructors', [InstructorController::class, 'index']);
 
     // Students and documents
     Route::apiResource('students', StudentController::class)->except('destroy');
@@ -44,4 +48,15 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
     Route::post('/payments/{payment}/verify', [PaymentController::class, 'verify']);
     Route::get('/payments/{payment}/receipt', [PaymentController::class, 'receipt']);
     Route::get('/payments/{payment}/printable', [PaymentController::class, 'printable']);
+
+    // Vehicles, lessons and planner
+    Route::apiResource('vehicles', VehicleController::class)->except('show');
+    Route::get('/lessons', [LessonController::class, 'index']);
+    Route::get('/lessons/free-slots', [LessonController::class, 'freeSlots']);
+    Route::post('/lessons/requests', [LessonController::class, 'request']);
+    Route::post('/lessons', [LessonController::class, 'store']);
+    Route::post('/lessons/{lesson}/approve', [LessonController::class, 'approve']);
+    Route::post('/lessons/{lesson}/refuse', [LessonController::class, 'refuse']);
+    Route::post('/lessons/{lesson}/complete', [LessonController::class, 'complete']);
+    Route::post('/lessons/{lesson}/cancel', [LessonController::class, 'cancel']);
 });

@@ -12,6 +12,12 @@ class UserPolicy
         return $user->can('users.manage');
     }
 
+    /** Instructor list for selects: any staff member. */
+    public function viewInstructors(User $user): bool
+    {
+        return $user->isStaff();
+    }
+
     public function create(User $user): bool
     {
         return $user->can('users.manage');

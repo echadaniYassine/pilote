@@ -43,6 +43,19 @@ class Student extends Model
         return $this->hasMany(Payment::class);
     }
 
+    public function lessons(): HasMany
+    {
+        return $this->hasMany(Lesson::class);
+    }
+
+    /** Adds theory_minutes and practice_minutes (completed lessons) for lists. */
+    public function scopeWithHours(Builder $query): Builder
+    {
+        return $query
+            ->withSum(['lessons as theory_minutes' => fn (Builder $q) => $q->where('status', 'completed')->where('type', 'theory')], 'duration_minutes')
+            ->withSum(['lessons as practice_minutes' => fn (Builder $q) => $q->where('status', 'completed')->where('type', 'practice')], 'duration_minutes');
+    }
+
     /** Adds paid_cents (sum of valid payments) for lists without N+1 queries. */
     public function scopeWithPaid(Builder $query): Builder
     {
@@ -132,13 +145,31 @@ class Student extends Model
         ];
     }
 
+    /** @return array{theory: int, practice: int} minutes of completed lessons */
+    public function completedMinutes(): array
+    {
+        if (array_key_exists('theory_minutes', $this->attributes)) {
+            return [
+                'theory' => (int) $this->attributes['theory_minutes'],
+                'practice' => (int) ($this->attributes['practice_minutes'] ?? 0),
+            ];
+        }
+
+        $minutes = $this->lessons()->where('status', 'completed')
+            ->selectRaw('type, SUM(duration_minutes) as minutes')->groupBy('type')->pluck('minutes', 'type');
+
+        return ['theory' => (int) ($minutes['theory'] ?? 0), 'practice' => (int) ($minutes['practice'] ?? 0)];
+    }
+
     /** @return array{theory_done: float|int, theory_required: int, practice_done: float|int, practice_required: int} */
     public function hours(): array
     {
+        $minutes = $this->completedMinutes();
+
         return [
-            'theory_done' => 0,
+            'theory_done' => round($minutes['theory'] / 60, 1),
             'theory_required' => (int) ($this->licenceType?->theory_hours ?? 0),
-            'practice_done' => 0,
+            'practice_done' => round($minutes['practice'] / 60, 1),
             'practice_required' => (int) ($this->licenceType?->practice_hours ?? 0),
         ];
     }
