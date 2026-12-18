@@ -27,7 +27,7 @@ function ReceiptPreview({ url }) {
       {error ? <p className="text-meta text-danger">{errorText(t, error)}</p> : null}
       {src && type.startsWith('image/') ? <img src={src} alt={t('payments.receiptAlt')} className="max-h-80 w-auto rounded-md bg-surface shadow-card" /> : null}
       {src && !type.startsWith('image/') ? <Icon name="file" size={40} /> : null}
-      <a href={src || url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline">
+      <a href={src || url} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline">
         <Icon name="eye" size={16} />
         {type === 'application/pdf' ? t('payments.openPdf') : t('payments.openReceipt')}
       </a>
@@ -113,7 +113,7 @@ export default function PaymentPanel({ payment, canVerify, onVerified }) {
           <p className="text-xs text-muted">{t('payments.verifiedBy', { name: payment.verified_by.name, date: formatDateTime(payment.verified_at, lang) })}</p>
         ) : null}
         {payment.status === 'valid' ? (
-          <a href={`/api/payments/${payment.id}/printable`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-meta font-semibold text-primary hover:underline">
+          <a href={`/api/payments/${payment.id}/printable`} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 text-meta font-semibold text-primary hover:underline">
             <Icon name="print" size={16} />
             {t('payments.printable')}
           </a>

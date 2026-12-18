@@ -30,13 +30,13 @@ export default function StudentPaymentsTab({ student, canRecord, onChanged }) {
       cell: (p) => (
         <span className="flex flex-wrap gap-3 text-meta">
           {p.has_receipt ? (
-            <a href={p.receipt_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-semibold text-primary hover:underline">
+            <a href={p.receipt_url} target="_blank" rel="noopener" className="inline-flex items-center gap-1 font-semibold text-primary hover:underline">
               <Icon name="file" size={16} />
               {t('payments.receipt')}
             </a>
           ) : null}
           {p.status === 'valid' ? (
-            <a href={`/api/payments/${p.id}/printable`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-semibold text-primary hover:underline">
+            <a href={`/api/payments/${p.id}/printable`} target="_blank" rel="noopener" className="inline-flex items-center gap-1 font-semibold text-primary hover:underline">
               <Icon name="print" size={16} />
               {t('payments.printableShort')}
             </a>
