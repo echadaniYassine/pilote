@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\LicenceTypeController;
+use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\UserController;
@@ -35,4 +36,12 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
     Route::post('/settings/certificate/signature', [SettingsController::class, 'uploadSignature']);
     Route::get('/licence-types', [LicenceTypeController::class, 'index']);
     Route::put('/licence-types/{licence_type}', [LicenceTypeController::class, 'update']);
+
+    // Payments
+    Route::get('/payments', [PaymentController::class, 'index']);
+    Route::post('/payments', [PaymentController::class, 'store']);
+    Route::post('/payments/in-person', [PaymentController::class, 'storeInPerson']);
+    Route::post('/payments/{payment}/verify', [PaymentController::class, 'verify']);
+    Route::get('/payments/{payment}/receipt', [PaymentController::class, 'receipt']);
+    Route::get('/payments/{payment}/printable', [PaymentController::class, 'printable']);
 });

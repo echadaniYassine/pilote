@@ -38,6 +38,29 @@ class Student extends Model
         return $this->hasMany(Document::class);
     }
 
+    public function payments(): HasMany
+    {
+        return $this->hasMany(Payment::class);
+    }
+
+    /** Adds paid_cents (sum of valid payments) for lists without N+1 queries. */
+    public function scopeWithPaid(Builder $query): Builder
+    {
+        return $query->withSum(['payments as paid_cents' => fn (Builder $q) => $q->where('status', 'valid')], 'amount_cents');
+    }
+
+    /** Sum of valid payments, read from the database (pending and rejected do not count). */
+    public function paidCents(): int
+    {
+        return (int) $this->payments()->where('status', 'valid')->sum('amount_cents');
+    }
+
+    /** Licence price minus valid payments, never below zero. */
+    public function remainingCents(): int
+    {
+        return max(0, (int) ($this->licenceType?->price_cents ?? 0) - $this->paidCents());
+    }
+
     /** Students the given user is allowed to see in lists. */
     public function scopeVisibleTo(Builder $query, User $user): Builder
     {
@@ -98,7 +121,9 @@ class Student extends Model
     public function balance(): array
     {
         $price = (int) ($this->licenceType?->price_cents ?? 0);
-        $paid = 0;
+        $paid = array_key_exists('paid_cents', $this->attributes)
+            ? (int) $this->attributes['paid_cents']
+            : $this->paidCents();
 
         return [
             'price_cents' => $price,
