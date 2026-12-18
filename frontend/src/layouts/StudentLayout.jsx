@@ -23,7 +23,6 @@ export default function StudentLayout() {
   return (
     <div className="flex min-h-dvh flex-col">
       <SkipLink />
-      <DemoBanner />
       <div className="flex min-h-0 flex-1">
         <aside className="no-print sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-e border-border bg-surface md:flex">
           <div className="px-6 pt-5">
@@ -43,6 +42,8 @@ export default function StudentLayout() {
           />
         </aside>
         <div className="flex min-w-0 flex-1 flex-col">
+          {/* Inside the content column so the full-height sidebar keeps its user box on screen. */}
+          <DemoBanner />
           <header className="no-print sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-border bg-surface px-4 py-2.5 md:px-8">
             <span className="md:hidden">
               <Logo compact />

@@ -36,7 +36,6 @@ export default function StaffLayout() {
   return (
     <div className="flex min-h-dvh flex-col">
       <SkipLink />
-      <DemoBanner />
       <div className="flex min-h-0 flex-1">
         <aside className="no-print sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-e border-border bg-surface lg:flex">
           <div className="px-6 pt-5">
@@ -45,6 +44,8 @@ export default function StaffLayout() {
           <SideNav items={items} adminItems={adminItems} counts={counts} footer={footer} />
         </aside>
         <div className="flex min-w-0 flex-1 flex-col">
+          {/* Inside the content column so the full-height sidebar keeps its user box on screen. */}
+          <DemoBanner />
           <header className="no-print sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-border bg-surface px-4 py-3 lg:px-7">
             <div className="flex items-center gap-3">
               <IconButton icon="menu" label={t('nav.openMenu')} className="lg:hidden" onClick={() => setMenuOpen(true)} aria-expanded={menuOpen} />
