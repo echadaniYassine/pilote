@@ -27,6 +27,7 @@ const PATHS = {
   mail: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /></>,
   clock: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
   chevron: <path d="M9 6l6 6-6 6" />,
+  chevronLeft: <path d="M15 6l-6 6 6 6" />,
   chevronDown: <path d="M6 9l6 6 6-6" />,
   plus: <path d="M12 5v14M5 12h14" />,
   download: <><path d="M12 4v12M7 11l5 5 5-5" /><path d="M4 20h16" /></>,
@@ -43,7 +44,7 @@ const PATHS = {
 }
 
 // Icons that point somewhere and must flip in right-to-left layouts.
-const DIRECTIONAL = new Set(['chevron', 'arrowLeft', 'logout'])
+const DIRECTIONAL = new Set(['chevron', 'chevronLeft', 'arrowLeft', 'logout'])
 
 export default function Icon({ name, size = 20, className = '', mirror, label }) {
   const flip = mirror ?? DIRECTIONAL.has(name)

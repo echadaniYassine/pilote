@@ -12,6 +12,9 @@ import StudentDetail from './pages/staff/StudentDetail.jsx'
 import StudentDocuments from './pages/student/Documents.jsx'
 import StudentPayments from './pages/student/Payments.jsx'
 import PaymentsQueue from './pages/staff/PaymentsQueue.jsx'
+import Vehicles from './pages/staff/Vehicles.jsx'
+import Planner from './pages/staff/Planner.jsx'
+import StudentLessons from './pages/student/Lessons.jsx'
 
 const VIEW_STUDENTS = ['students.view_all', 'students.view_own']
 
@@ -26,6 +29,9 @@ export function AppRoutes() {
         <Route path="students/:id" element={<ByRole staff={<RequirePermission any={VIEW_STUDENTS}><StudentDetail /></RequirePermission>} />} />
         <Route path="documents" element={<ByRole student={<StudentDocuments />} />} />
         <Route path="payments" element={<ByRole student={<StudentPayments />} staff={<RequirePermission any={['payments.verify', 'payments.record']}><PaymentsQueue /></RequirePermission>} />} />
+        <Route path="lessons" element={<ByRole student={<StudentLessons />} />} />
+        <Route path="planner" element={<ByRole staff={<RequirePermission any={['schedule.view_all', 'schedule.view_own']}><Planner /></RequirePermission>} />} />
+        <Route path="vehicles" element={<ByRole staff={<RequirePermission any={['vehicles.manage']}><Vehicles /></RequirePermission>} />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
