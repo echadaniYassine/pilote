@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DocumentController;
+use App\Http\Controllers\ExamController;
 use App\Http\Controllers\InstructorController;
 use App\Http\Controllers\LessonController;
 use App\Http\Controllers\LicenceTypeController;
@@ -59,4 +61,10 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
     Route::post('/lessons/{lesson}/refuse', [LessonController::class, 'refuse']);
     Route::post('/lessons/{lesson}/complete', [LessonController::class, 'complete']);
     Route::post('/lessons/{lesson}/cancel', [LessonController::class, 'cancel']);
+
+    // Exams and dashboard
+    Route::get('/students/{student}/exams', [ExamController::class, 'index']);
+    Route::post('/exams', [ExamController::class, 'store']);
+    Route::patch('/exams/{exam}', [ExamController::class, 'update']);
+    Route::get('/dashboard', DashboardController::class);
 });

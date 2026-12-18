@@ -43,6 +43,11 @@ class Student extends Model
         return $this->hasMany(Payment::class);
     }
 
+    public function exams(): HasMany
+    {
+        return $this->hasMany(Exam::class);
+    }
+
     public function lessons(): HasMany
     {
         return $this->hasMany(Lesson::class);
