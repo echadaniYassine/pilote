@@ -15,6 +15,10 @@ import PaymentsQueue from './pages/staff/PaymentsQueue.jsx'
 import Vehicles from './pages/staff/Vehicles.jsx'
 import Planner from './pages/staff/Planner.jsx'
 import StudentLessons from './pages/student/Lessons.jsx'
+import StudentDashboard from './pages/student/Dashboard.jsx'
+import StudentExams from './pages/student/Exams.jsx'
+import AdminDashboard from './pages/staff/AdminDashboard.jsx'
+import Exams from './pages/staff/Exams.jsx'
 
 const VIEW_STUDENTS = ['students.view_all', 'students.view_own']
 
@@ -25,6 +29,8 @@ export function AppRoutes() {
       <Route path="/change-password" element={<RequireAuth><ChangePassword /></RequireAuth>} />
       <Route element={<RequireAuth><AppShell /></RequireAuth>}>
         <Route index element={<Home />} />
+        <Route path="dashboard" element={<ByRole student={<StudentDashboard />} staff={<RequirePermission any={['dashboard.view']}><AdminDashboard /></RequirePermission>} />} />
+        <Route path="exams" element={<ByRole student={<StudentExams />} staff={<RequirePermission any={['exams.record']}><Exams /></RequirePermission>} />} />
         <Route path="students" element={<ByRole staff={<RequirePermission any={VIEW_STUDENTS}><Students /></RequirePermission>} />} />
         <Route path="students/:id" element={<ByRole staff={<RequirePermission any={VIEW_STUDENTS}><StudentDetail /></RequirePermission>} />} />
         <Route path="documents" element={<ByRole student={<StudentDocuments />} />} />

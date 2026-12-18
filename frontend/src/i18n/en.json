@@ -390,5 +390,57 @@
     "doneLater": "You can mark it as done once it has started.",
     "completedToast": "Lesson marked as done. Hours updated.",
     "cancelledToast": "Lesson cancelled."
+  },
+  "exams": {
+    "types": {
+      "theory": "Theory exam",
+      "practical": "Practical exam"
+    },
+    "date": "Date",
+    "type": "Exam",
+    "attempt": "Attempt",
+    "result": "Result",
+    "resultHint": "Keep it pending until the result is known; the student gets a reminder before the date.",
+    "none": "No exams recorded yet.",
+    "addResult": "Add an exam",
+    "add": "Add exam",
+    "editTitle": "Edit exam",
+    "saved": "Exam saved.",
+    "staffSub": "Record exam dates and results. The attempt number is counted automatically.",
+    "studentSub": "Your exam dates, attempts and results.",
+    "findStudent": "Find a student",
+    "pickFirst": "Search for a student to see their exams."
+  },
+  "dashboard": {
+    "sub": "Demo school figures, from valid data only.",
+    "students": "Students",
+    "active": "{{n}} active",
+    "revenue": "Verified revenue",
+    "revenueNote": "Valid payments only.",
+    "lessonsWeek": "Lessons this week",
+    "passRate": "Exam pass rate",
+    "passRateDetail": "Theory {{theory}} · Practical {{practical}}",
+    "waiting": "Waiting for the team",
+    "pending": {
+      "payments": "receipts to verify",
+      "documents": "documents to verify",
+      "lessons": "lesson requests",
+      "tickets": "open support tickets"
+    }
+  },
+  "home": {
+    "hello": "Hello, {{name}}",
+    "fileComplete": "File complete",
+    "fileIncomplete": "File incomplete",
+    "payNow": "Pay now",
+    "nextLesson": "Next lesson",
+    "nextExam": "Next exam",
+    "nextExamType": "{{type}}",
+    "noneScheduled": "None scheduled",
+    "todo": "To do",
+    "docRejected": "{{name}} rejected, upload again",
+    "docMissing": "{{name}} missing, upload it",
+    "requestPending": "Lesson request pending approval ({{when}})",
+    "allDone": "Nothing to do for now."
   }
 }

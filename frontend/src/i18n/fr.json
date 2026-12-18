@@ -390,5 +390,57 @@
     "doneLater": "Vous pourrez la marquer comme faite une fois commencée.",
     "completedToast": "Leçon marquée comme faite. Heures mises à jour.",
     "cancelledToast": "Leçon annulée."
+  },
+  "exams": {
+    "types": {
+      "theory": "Examen théorique",
+      "practical": "Examen pratique"
+    },
+    "date": "Date",
+    "type": "Examen",
+    "attempt": "Tentative",
+    "result": "Résultat",
+    "resultHint": "Laissez « En attente » jusqu'au résultat ; l'élève reçoit un rappel avant la date.",
+    "none": "Aucun examen enregistré pour l'instant.",
+    "addResult": "Ajouter un examen",
+    "add": "Ajouter l'examen",
+    "editTitle": "Modifier l'examen",
+    "saved": "Examen enregistré.",
+    "staffSub": "Enregistrez les dates et résultats d'examen. Le numéro de tentative est calculé automatiquement.",
+    "studentSub": "Vos dates d'examen, tentatives et résultats.",
+    "findStudent": "Trouver un élève",
+    "pickFirst": "Recherchez un élève pour voir ses examens."
+  },
+  "dashboard": {
+    "sub": "Chiffres de l'école de démo, à partir des données validées.",
+    "students": "Élèves",
+    "active": "{{n}} actifs",
+    "revenue": "Chiffre d'affaires vérifié",
+    "revenueNote": "Paiements validés uniquement.",
+    "lessonsWeek": "Leçons cette semaine",
+    "passRate": "Taux de réussite",
+    "passRateDetail": "Théorie {{theory}} · Pratique {{practical}}",
+    "waiting": "En attente de traitement",
+    "pending": {
+      "payments": "reçus à vérifier",
+      "documents": "documents à vérifier",
+      "lessons": "demandes de leçon",
+      "tickets": "tickets de support ouverts"
+    }
+  },
+  "home": {
+    "hello": "Bonjour, {{name}}",
+    "fileComplete": "Dossier complet",
+    "fileIncomplete": "Dossier incomplet",
+    "payNow": "Payer",
+    "nextLesson": "Prochaine leçon",
+    "nextExam": "Prochain examen",
+    "nextExamType": "{{type}}",
+    "noneScheduled": "Aucune prévue",
+    "todo": "À faire",
+    "docRejected": "{{name}} rejeté, à renvoyer",
+    "docMissing": "{{name}} manquant, à envoyer",
+    "requestPending": "Demande de leçon en attente ({{when}})",
+    "allDone": "Rien à faire pour l'instant."
   }
 }
