@@ -149,7 +149,7 @@ export default function Planner() {
           onDone={reloadAll}
           instructors={instructors.list}
           vehicles={vehicles.list}
-          defaultDate={isoDate(days.find((d) => d >= addDays(today, -1)) ?? days[0])}
+          defaultDate={isoDate(days.find((d) => d >= addDays(today, 0)) ?? days[0])}
         />
       ) : null}
     </>
