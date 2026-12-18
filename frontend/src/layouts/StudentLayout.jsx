@@ -9,6 +9,7 @@ import UserMenu, { Avatar } from '../components/UserMenu.jsx'
 import Logo from '../components/Logo.jsx'
 import Icon from '../components/Icon.jsx'
 import cx from '../components/cx.js'
+import SupportButton from '../pages/student/SupportButton.jsx'
 import SideNav from './SideNav.jsx'
 import SkipLink from './SkipLink.jsx'
 import { STUDENT_NAV } from './nav.js'
@@ -58,6 +59,7 @@ export default function StudentLayout() {
           </main>
         </div>
       </div>
+      <SupportButton />
       <nav aria-label={t('nav.main')} className="no-print fixed inset-x-0 bottom-0 z-30 flex justify-around border-t border-border bg-surface px-1 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
         {tabs.map((item) => (
           <NavLink

@@ -21,6 +21,14 @@ import StudentDashboard from './pages/student/Dashboard.jsx'
 import StudentExams from './pages/student/Exams.jsx'
 import AdminDashboard from './pages/staff/AdminDashboard.jsx'
 import Exams from './pages/staff/Exams.jsx'
+import Certificates from './pages/staff/Certificates.jsx'
+import StaffSupport from './pages/staff/Support.jsx'
+import Users from './pages/staff/Users.jsx'
+import Settings from './pages/staff/Settings.jsx'
+import Permissions from './pages/staff/Permissions.jsx'
+import AuditLog from './pages/staff/AuditLog.jsx'
+import StudentCertificate from './pages/student/Certificate.jsx'
+import StudentSupport from './pages/student/Support.jsx'
 
 const VIEW_STUDENTS = ['students.view_all', 'students.view_own']
 
@@ -42,6 +50,13 @@ export function AppRoutes() {
         <Route path="lessons" element={<ByRole student={<StudentLessons />} />} />
         <Route path="planner" element={<ByRole staff={<RequirePermission any={['schedule.view_all', 'schedule.view_own']}><Planner /></RequirePermission>} />} />
         <Route path="vehicles" element={<ByRole staff={<RequirePermission any={['vehicles.manage']}><Vehicles /></RequirePermission>} />} />
+        <Route path="certificate" element={<ByRole student={<StudentCertificate />} />} />
+        <Route path="certificates" element={<ByRole staff={<RequirePermission any={['certificates.generate']}><Certificates /></RequirePermission>} />} />
+        <Route path="support" element={<ByRole student={<StudentSupport />} staff={<RequirePermission any={['tickets.answer']}><StaffSupport /></RequirePermission>} />} />
+        <Route path="users" element={<ByRole staff={<RequirePermission any={['users.manage']}><Users /></RequirePermission>} />} />
+        <Route path="settings" element={<ByRole staff={<RequirePermission any={['settings.edit']}><Settings /></RequirePermission>} />} />
+        <Route path="permissions" element={<ByRole staff={<RequirePermission any={['permissions.manage']}><Permissions /></RequirePermission>} />} />
+        <Route path="audit" element={<ByRole staff={<RequirePermission any={['audit.view']}><AuditLog /></RequirePermission>} />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
