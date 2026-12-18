@@ -47,13 +47,17 @@ export default function StaffLayout() {
           {/* Inside the content column so the full-height sidebar keeps its user box on screen. */}
           <DemoBanner />
           <header className="no-print sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-border bg-surface px-4 py-3 lg:px-7">
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 sm:gap-3">
               <IconButton icon="menu" label={t('nav.openMenu')} className="lg:hidden" onClick={() => setMenuOpen(true)} aria-expanded={menuOpen} />
-              <span className="lg:hidden">
+              {/* Icon only on phones so the account menu still fits in the header. */}
+              <span className="sm:hidden">
+                <Logo compact />
+              </span>
+              <span className="hidden sm:inline lg:hidden">
                 <Logo />
               </span>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2">
               <LanguageSwitcher />
               <ThemeToggle />
               <NotificationBell />
