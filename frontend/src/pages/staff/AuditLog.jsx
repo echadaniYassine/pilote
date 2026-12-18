@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { useApi } from '../../lib/useApi.js'
 import { listOf, metaOf } from '../../lib/resource.js'
 import { formatDateTime } from '../../lib/format.js'
+import { formatMoney } from '../../lib/money.js'
 import PageHeader from '../../components/PageHeader.jsx'
 import DataTable from '../../components/DataTable.jsx'
 import EmptyState from '../../components/EmptyState.jsx'
@@ -17,24 +18,37 @@ function actionLabel(t, action) {
   return t(`audit.actions.${String(action).replace(/\./g, '_')}`, { defaultValue: action })
 }
 
-function show(value) {
+function show(value, key, lang) {
   if (value === null || value === undefined) return '∅'
+  if (key.endsWith('_cents') && typeof value === 'number') return formatMoney(value, lang)
   if (Array.isArray(value)) return value.join(', ') || '∅'
   if (typeof value === 'object') return JSON.stringify(value)
   return String(value)
 }
 
-/** "field: old → new" lines for the changed keys. */
+const empty = (v) => v === null || v === undefined
+
+/**
+ * "field: old → new" lines. A key with no old value is context (the amount of a
+ * verified payment, for example) and is shown as its value only.
+ */
 function Changes({ oldValues, newValues }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const keys = [...new Set([...Object.keys(oldValues ?? {}), ...Object.keys(newValues ?? {})])]
+    .filter((k) => !(empty(oldValues?.[k]) && empty(newValues?.[k])))
   if (!keys.length) return <span className="text-muted">—</span>
   return (
     <ul className="flex flex-col gap-0.5 text-xs">
       {keys.map((k) => (
         <li key={k} className="break-words">
-          <span className="font-semibold">{k}</span>: <span className="text-muted line-through" aria-label={t('audit.before')}>{show(oldValues?.[k])}</span>{' '}
-          <span aria-hidden="true">→</span> <span aria-label={t('audit.after')}>{show(newValues?.[k])}</span>
+          <span className="font-semibold">{k}</span>:{' '}
+          {oldValues && k in oldValues ? (
+            <>
+              <span className="text-muted line-through" aria-label={t('audit.before')}>{show(oldValues[k], k, i18n.language)}</span>{' '}
+              <span aria-hidden="true">→</span>{' '}
+            </>
+          ) : null}
+          <span aria-label={t('audit.after')}>{show(newValues?.[k], k, i18n.language)}</span>
         </li>
       ))}
     </ul>
