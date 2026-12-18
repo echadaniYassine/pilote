@@ -1,111 +1,146 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+@import "tailwindcss";
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+/* Dark mode follows a `.dark` class on <html>, set by src/lib/theme.js. */
+@custom-variant dark (&:where(.dark, .dark *));
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/*
+ * Pilote design tokens (from the approved key-screens design).
+ * Components only use these tokens: bg-surface, text-muted, border-border,
+ * bg-primary text-on-primary, ... Never raw colours.
+ */
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
+  --color-bg: #f4f7fa;
+  --color-surface: #ffffff;
+  --color-surface-2: #eef3f8;
+  --color-border: #d8e1ea;
+  --color-text: #11273a;
+  --color-muted: #56697c;
+  --color-primary: #1f5fad;
+  --color-primary-hover: #184e91;
+  --color-primary-soft: #e4eefa;
+  --color-on-primary: #ffffff;
+  --color-accent: #0d8178;
+  --color-accent-soft: #dcf2ef;
+  --color-on-accent: #ffffff;
+  --color-success: #17794a;
+  --color-success-soft: #e0f3e9;
+  --color-on-success: #ffffff;
+  --color-warning: #9a5800;
+  --color-warning-soft: #fcf0da;
+  --color-danger: #b3261e;
+  --color-danger-soft: #fce8e6;
+  --color-focus: #2e7be6;
+  --color-demo: #fff6db;
+  --color-demo-text: #6b4b00;
+  --color-backdrop: rgb(17 39 58 / 0.45);
+  /* Certificate paper stays light in both themes (it is a print preview). */
+  --color-paper: #ffffff;
+  --color-paper-text: #1b2b3a;
+  --color-paper-accent: #1f5fad;
+  --color-paper-muted: #56697c;
+  --color-paper-mark: rgb(179 38 30 / 0.08);
+  --color-paper-warn: #b3261e;
+
+  --text-tiny: 0.6875rem;
+  --text-tiny--line-height: 1rem;
+  --text-meta: 0.8125rem;
+  --text-meta--line-height: 1.25rem;
+  --text-title: 0.9375rem;
+  --text-title--line-height: 1.375rem;
+
+  --radius-control: 0.5rem;
+  --radius-card: 0.75rem;
+  --radius-sheet: 1rem;
+
+  --shadow-card: 0 1px 2px rgb(17 39 58 / 0.06), 0 4px 16px rgb(17 39 58 / 0.06);
+  --shadow-pop: 0 10px 40px rgb(17 39 58 / 0.18);
+  --shadow-fab: 0 6px 18px rgb(13 129 120 / 0.4);
+
+  --font-sans: "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, serif;
+}
+
+.dark {
+  --color-bg: #0b1722;
+  --color-surface: #112331;
+  --color-surface-2: #172e3f;
+  --color-border: #25404f;
+  --color-text: #e5eef5;
+  --color-muted: #9aafc1;
+  --color-primary: #6ea8ee;
+  --color-primary-hover: #8dbbf2;
+  --color-primary-soft: #173a5e;
+  --color-on-primary: #0b1722;
+  --color-accent: #3cc2b4;
+  --color-accent-soft: #103f3c;
+  --color-on-accent: #0b1722;
+  --color-success: #5ccb91;
+  --color-success-soft: #123a27;
+  --color-on-success: #0b1722;
+  --color-warning: #f0b45a;
+  --color-warning-soft: #3e2e12;
+  --color-danger: #f38b83;
+  --color-danger-soft: #43201d;
+  --color-focus: #8dbbf2;
+  --color-demo: #3a3015;
+  --color-demo-text: #f3db97;
+  --color-backdrop: rgb(0 0 0 / 0.6);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px rgb(0 0 0 / 0.25);
+  --shadow-pop: 0 10px 40px rgb(0 0 0 / 0.5);
+  --shadow-fab: 0 6px 18px rgb(0 0 0 / 0.45);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-bg text-text font-sans text-sm leading-normal antialiased;
+  }
+  html[lang="ar"] body {
+    @apply font-arabic;
+  }
+  /* Visible focus ring everywhere, in the focus token colour. */
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline-offset: 0;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+  h1, h2, h3 {
+    @apply font-semibold;
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
   }
 }
 
-body {
-  margin: 0;
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
+@media print {
+  .no-print {
+    display: none !important;
   }
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
-}
-p {
-  margin: 0;
-}
-
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
 }
