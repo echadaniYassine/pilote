@@ -442,5 +442,35 @@
     "docMissing": "{{name}} manquant, à envoyer",
     "requestPending": "Demande de leçon en attente ({{when}})",
     "allDone": "Rien à faire pour l'instant."
+  },
+  "notifications": {
+    "labelUnread": "Notifications, {{n}} non lues",
+    "markAll": "Tout marquer comme lu",
+    "none": "Aucune notification.",
+    "unread": "non lue",
+    "types": {
+      "payment_verified": "Paiement validé",
+      "payment_rejected": "Paiement rejeté",
+      "lesson_approved": "Leçon approuvée",
+      "lesson_refused": "Leçon refusée",
+      "exam_reminder": "Rappel d'examen",
+      "balance_reminder": "Solde impayé",
+      "document_missing": "Document manquant",
+      "ticket_answered": "Réponse du support"
+    }
+  },
+  "reset": {
+    "forgotTitle": "Mot de passe oublié ?",
+    "forgotSub": "Saisissez votre e-mail. Si un compte existe, nous envoyons un lien pour choisir un nouveau mot de passe.",
+    "sendLink": "Envoyer le lien",
+    "sentTitle": "Consultez vos e-mails",
+    "sent": "Si un compte existe pour cet e-mail, un lien de réinitialisation vous a été envoyé.",
+    "backToLogin": "Retour à la connexion",
+    "title": "Choisir un nouveau mot de passe",
+    "sub": "Ce lien provient de l'e-mail que nous vous avons envoyé.",
+    "submit": "Réinitialiser le mot de passe",
+    "invalidLink": "Ce lien de réinitialisation est incomplet.",
+    "askNew": "Demander un nouveau lien",
+    "done": "Votre mot de passe a été réinitialisé. Vous pouvez vous connecter."
   }
 }

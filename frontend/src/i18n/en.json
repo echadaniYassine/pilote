@@ -442,5 +442,35 @@
     "docMissing": "{{name}} missing, upload it",
     "requestPending": "Lesson request pending approval ({{when}})",
     "allDone": "Nothing to do for now."
+  },
+  "notifications": {
+    "labelUnread": "Notifications, {{n}} unread",
+    "markAll": "Mark all as read",
+    "none": "No notifications.",
+    "unread": "unread",
+    "types": {
+      "payment_verified": "Payment verified",
+      "payment_rejected": "Payment rejected",
+      "lesson_approved": "Lesson approved",
+      "lesson_refused": "Lesson refused",
+      "exam_reminder": "Exam reminder",
+      "balance_reminder": "Unpaid balance",
+      "document_missing": "Document missing",
+      "ticket_answered": "Support reply"
+    }
+  },
+  "reset": {
+    "forgotTitle": "Forgot your password?",
+    "forgotSub": "Enter your email. If an account exists, we send a link to choose a new password.",
+    "sendLink": "Send the link",
+    "sentTitle": "Check your email",
+    "sent": "If an account exists for this email, a reset link is on its way.",
+    "backToLogin": "Back to sign in",
+    "title": "Choose a new password",
+    "sub": "This link comes from the email we sent you.",
+    "submit": "Reset password",
+    "invalidLink": "This reset link is incomplete.",
+    "askNew": "Ask for a new link",
+    "done": "Your password was reset. You can sign in now."
   }
 }

@@ -5,6 +5,8 @@ import { ToastProvider } from './components/Toast.jsx'
 import AppShell from './layouts/AppShell.jsx'
 import Login from './pages/auth/Login.jsx'
 import ChangePassword from './pages/auth/ChangePassword.jsx'
+import ForgotPassword from './pages/auth/ForgotPassword.jsx'
+import ResetPassword from './pages/auth/ResetPassword.jsx'
 import Home from './pages/Home.jsx'
 import NotFound from './pages/NotFound.jsx'
 import Students from './pages/staff/Students.jsx'
@@ -26,6 +28,8 @@ export function AppRoutes() {
   return (
     <Routes>
       <Route path="/login" element={<GuestOnly><Login /></GuestOnly>} />
+      <Route path="/forgot-password" element={<GuestOnly><ForgotPassword /></GuestOnly>} />
+      <Route path="/reset-password" element={<GuestOnly><ResetPassword /></GuestOnly>} />
       <Route path="/change-password" element={<RequireAuth><ChangePassword /></RequireAuth>} />
       <Route element={<RequireAuth><AppShell /></RequireAuth>}>
         <Route index element={<Home />} />

@@ -5,6 +5,7 @@ import { useAuth } from '../auth/context.js'
 import DemoBanner from '../components/DemoBanner.jsx'
 import LanguageSwitcher from '../components/LanguageSwitcher.jsx'
 import ThemeToggle from '../components/ThemeToggle.jsx'
+import NotificationBell from '../components/NotificationBell.jsx'
 import UserMenu, { Avatar } from '../components/UserMenu.jsx'
 import Logo from '../components/Logo.jsx'
 import Dialog from '../components/Dialog.jsx'
@@ -54,6 +55,7 @@ export default function StaffLayout() {
             <div className="flex items-center gap-2">
               <LanguageSwitcher />
               <ThemeToggle />
+              <NotificationBell />
               <UserMenu />
             </div>
           </header>

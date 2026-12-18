@@ -66,6 +66,7 @@ export default function Login() {
         <p className="mt-1 text-muted">{t('auth.signInSub')}</p>
       </div>
       {location.state?.expired ? <Alert tone="warn">{t('auth.sessionExpired')}</Alert> : null}
+      {location.state?.reset ? <Alert tone="ok" role="status">{t('reset.done')}</Alert> : null}
       <form noValidate onSubmit={onSubmit} className="flex flex-col gap-4.5">
         {serverError ? (
           <Alert tone="bad" role="alert">
