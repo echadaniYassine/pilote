@@ -47,34 +47,37 @@ export default function ExamsPanel({ studentId, canRecord }) {
   ]
 
   return (
-    <div className={canRecord ? 'grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]' : ''}>
-      <DataTable
-        caption={t('nav.exams')}
-        columns={columns}
-        rows={exams}
-        loading={loading}
-        error={error}
-        onRetry={reload}
-        empty={<EmptyState icon="exam" title={t('exams.none')} />}
-      />
-      {canRecord ? (
-        <Card className="self-start">
-          <CardTitle>{t('exams.addResult')}</CardTitle>
-          <ExamForm key={exams.length} studentId={studentId} onSaved={reload} className="mt-3" />
-        </Card>
-      ) : null}
-      {editing ? (
-        <Dialog open onClose={() => setEditing(null)} title={t('exams.editTitle')}>
-          <ExamForm
-            exam={editing}
-            studentId={studentId}
-            onSaved={() => {
-              setEditing(null)
-              reload()
-            }}
-          />
-        </Dialog>
-      ) : null}
+    <div className="@container">
+      {/* Side by side only when the panel itself is wide enough: the Exams page gives it a narrow column. */}
+      <div className={canRecord ? 'grid gap-4 @3xl:grid-cols-[minmax(0,1fr)_320px]' : ''}>
+        <DataTable
+          caption={t('nav.exams')}
+          columns={columns}
+          rows={exams}
+          loading={loading}
+          error={error}
+          onRetry={reload}
+          empty={<EmptyState icon="exam" title={t('exams.none')} />}
+        />
+        {canRecord ? (
+          <Card className="self-start">
+            <CardTitle>{t('exams.addResult')}</CardTitle>
+            <ExamForm key={exams.length} studentId={studentId} onSaved={reload} className="mt-3" />
+          </Card>
+        ) : null}
+        {editing ? (
+          <Dialog open onClose={() => setEditing(null)} title={t('exams.editTitle')}>
+            <ExamForm
+              exam={editing}
+              studentId={studentId}
+              onSaved={() => {
+                setEditing(null)
+                reload()
+              }}
+            />
+          </Dialog>
+        ) : null}
+      </div>
     </div>
   )
 }
