@@ -225,7 +225,9 @@
     "badTypeImage": "Seules les images JPG ou PNG sont acceptées.",
     "empty": "Ce fichier est vide.",
     "required": "Choisissez un fichier.",
-    "ready": "Prêt"
+    "ready": "Prêt",
+    "choose": "Choisir un fichier",
+    "noFile": "Aucun fichier choisi"
   },
   "payments": {
     "balance": "Solde",

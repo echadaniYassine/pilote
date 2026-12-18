@@ -225,7 +225,9 @@
     "badTypeImage": "تُقبل صور JPG أو PNG فقط.",
     "empty": "هذا الملف فارغ.",
     "required": "اختر ملفا.",
-    "ready": "جاهز"
+    "ready": "جاهز",
+    "choose": "اختيار ملف",
+    "noFile": "لم يتم اختيار أي ملف"
   },
   "payments": {
     "balance": "الرصيد",

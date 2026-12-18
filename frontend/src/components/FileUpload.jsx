@@ -54,7 +54,8 @@ export default function FileUpload({ label, hint, error, onChange, accept = ACCE
         {label}
         {required ? <span aria-hidden="true" className="text-danger"> *</span> : null}
       </label>
-      <div className={cx('rounded-card border-2 border-dashed bg-surface-2 p-3', shown ? 'border-danger' : 'border-border')}>
+      <div className={cx('relative flex items-center gap-3 rounded-card border-2 border-dashed bg-surface-2 p-3 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary', shown ? 'border-danger' : 'border-border')}>
+        {/* The native input covers the box (invisible) so its "Choose file" text follows the app language. */}
         <input
           ref={inputRef}
           id={id}
@@ -63,8 +64,14 @@ export default function FileUpload({ label, hint, error, onChange, accept = ACCE
           onChange={onPick}
           aria-invalid={shown ? true : undefined}
           aria-describedby={[hintId, shown ? errorId : null].filter(Boolean).join(' ')}
-          className="block w-full text-meta text-muted file:me-3 file:rounded-control file:border-0 file:bg-primary-soft file:px-3 file:py-2 file:font-semibold file:text-primary hover:file:bg-primary hover:file:text-on-primary"
+          className="peer absolute inset-0 size-full cursor-pointer opacity-0"
         />
+        <span aria-hidden="true" className="shrink-0 rounded-control bg-primary-soft px-3 py-2 text-meta font-semibold text-primary peer-hover:bg-primary peer-hover:text-on-primary">
+          {t('upload.choose')}
+        </span>
+        <span aria-hidden="true" className="min-w-0 truncate text-meta text-muted">
+          {file ? <bdi>{file.name}</bdi> : t('upload.noFile')}
+        </span>
       </div>
       {file ? (
         <div className="flex items-center gap-2.5 rounded-control border border-border bg-surface px-3 py-2.5">
