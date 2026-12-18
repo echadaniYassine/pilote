@@ -36,14 +36,29 @@ export default function PaymentsQueue() {
       key: 'student',
       header: t('payments.student'),
       cell: (p) => (
-        <button type="button" onClick={() => setSelectedId(p.id)} aria-pressed={p.id === selectedId} className="text-start font-semibold text-primary hover:underline">
-          {p.student.name}
-        </button>
+        <>
+          <button type="button" onClick={() => setSelectedId(p.id)} aria-pressed={p.id === selectedId} className="text-start font-semibold text-primary hover:underline">
+            {p.student.name}
+          </button>
+          <span className="block text-xs text-muted tabular" dir="ltr">
+            <span className="sr-only">{t('students.cin')} </span>
+            {p.student.cin}
+          </span>
+        </>
       ),
     },
-    { key: 'cin', header: t('students.cin'), cell: (p) => <span className="tabular text-muted" dir="ltr">{p.student.cin}</span> },
     { key: 'amount', header: t('payments.amountLabel'), className: 'tabular whitespace-nowrap font-semibold', cell: (p) => formatMoney(p.amount_cents, lang) },
-    { key: 'method', header: t('payments.method'), cell: (p) => `${t(`payments.methods.${p.method}`)} · ${t(`payments.sources.${p.source}`)}` },
+    {
+      key: 'method',
+      header: t('payments.method'),
+      className: 'whitespace-nowrap',
+      cell: (p) => (
+        <>
+          {t(`payments.methods.${p.method}`)}
+          <span className="block text-xs text-muted">{t(`payments.sources.${p.source}`)}</span>
+        </>
+      ),
+    },
     { key: 'date', header: t('payments.sentOn'), cell: (p) => <span className="tabular text-muted">{formatDate(p.created_at, lang)}</span> },
     {
       key: 'receipt',
