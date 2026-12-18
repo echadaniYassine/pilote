@@ -178,7 +178,8 @@
     "createdAt": "Inscrit le",
     "trainingHours": "Heures de formation",
     "theory": "Théorie",
-    "practice": "Pratique"
+    "practice": "Pratique",
+    "pick": "Choisir un élève"
   },
   "accounts": {
     "createdTitle": "Compte créé",
@@ -230,6 +231,73 @@
     "price": "Prix du permis (paramètre)",
     "paidValid": "Payé (validé)",
     "remaining": "Solde restant",
-    "onlyValidCount": "Seuls les paiements validés comptent."
+    "onlyValidCount": "Seuls les paiements validés comptent.",
+    "studentSub": "{{licence}} · Prix {{price}} (paramètre)",
+    "paidOf": "{{paid}} payés sur {{price}}",
+    "fullyPaid": "Votre permis est entièrement payé. Merci.",
+    "newOnline": "Nouveau paiement en ligne",
+    "amount": "Montant (MAD)",
+    "amountLabel": "Montant",
+    "amountHint": "Par exemple 1500 ou 1500,50",
+    "amountInvalid": "Saisissez un montant en MAD, par exemple 1500 ou 1500,50.",
+    "amountPositive": "Le montant doit être supérieur à 0.",
+    "amountTooHigh": "Montant trop élevé. Solde restant : {{remaining}}.",
+    "method": "Mode",
+    "methods": {
+      "transfer": "Virement",
+      "cash": "Espèces"
+    },
+    "sources": {
+      "online": "En ligne",
+      "in_person": "Sur place"
+    },
+    "receipt": "Reçu",
+    "receiptAlt": "Reçu de paiement envoyé",
+    "sendForVerification": "Envoyer pour vérification",
+    "sent": "Paiement envoyé. Le secrétariat va vérifier le reçu.",
+    "history": "Historique",
+    "noneYet": "Aucun paiement pour l'instant.",
+    "viewReceipt": "Voir le reçu",
+    "printable": "Reçu imprimable",
+    "printableShort": "Imprimer",
+    "rejectionReason": "Motif du rejet",
+    "queueTitle": "Vérification des paiements",
+    "queueSub": "{{n}} en attente · les plus anciens en premier",
+    "queueSubAll": "Reçus en ligne et paiements sur place.",
+    "filter": "Filtrer par statut",
+    "tabs": {
+      "pending": "En attente",
+      "valid": "Validés",
+      "rejected": "Rejetés"
+    },
+    "empty": {
+      "pending": "Aucun reçu en attente. Bravo.",
+      "valid": "Aucun paiement validé pour l'instant.",
+      "rejected": "Aucun paiement rejeté."
+    },
+    "student": "Élève",
+    "sentOn": "Envoyé le",
+    "inPerson": "Paiement sur place",
+    "inPersonTitle": "Enregistrer un paiement sur place",
+    "inPersonSub": "Enregistré directement comme validé, avec vous comme vérificateur.",
+    "record": "Enregistrer le paiement",
+    "recorded": "Paiement enregistré comme validé.",
+    "pickStudent": "Choisissez un élève.",
+    "remainingFor": "Solde restant : {{amount}}",
+    "selectOne": "Sélectionnez un paiement pour voir le reçu.",
+    "details": "Détails du paiement",
+    "remainingBefore": "Solde restant avant",
+    "noReceipt": "Pas de reçu (paiement sur place).",
+    "openPdf": "Ouvrir le reçu PDF",
+    "openReceipt": "Ouvrir le reçu",
+    "rejectReasonLabel": "Motif du rejet (obligatoire si rejeté)",
+    "rejectReasonPlaceholder": "Ex. montant illisible, reçu d'un autre élève…",
+    "reasonRequired": "Indiquez un motif pour rejeter ce paiement.",
+    "reject": "Rejeter",
+    "validate": "Valider",
+    "validated": "Paiement validé.",
+    "rejectedToast": "Paiement rejeté.",
+    "auditNote": "La validation enregistre votre nom et l'heure, et l'ajoute au journal d'audit.",
+    "verifiedBy": "Vérifié par {{name}} le {{date}}"
   }
 }

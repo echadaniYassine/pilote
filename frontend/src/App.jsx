@@ -10,6 +10,8 @@ import NotFound from './pages/NotFound.jsx'
 import Students from './pages/staff/Students.jsx'
 import StudentDetail from './pages/staff/StudentDetail.jsx'
 import StudentDocuments from './pages/student/Documents.jsx'
+import StudentPayments from './pages/student/Payments.jsx'
+import PaymentsQueue from './pages/staff/PaymentsQueue.jsx'
 
 const VIEW_STUDENTS = ['students.view_all', 'students.view_own']
 
@@ -23,6 +25,7 @@ export function AppRoutes() {
         <Route path="students" element={<ByRole staff={<RequirePermission any={VIEW_STUDENTS}><Students /></RequirePermission>} />} />
         <Route path="students/:id" element={<ByRole staff={<RequirePermission any={VIEW_STUDENTS}><StudentDetail /></RequirePermission>} />} />
         <Route path="documents" element={<ByRole student={<StudentDocuments />} />} />
+        <Route path="payments" element={<ByRole student={<StudentPayments />} staff={<RequirePermission any={['payments.verify', 'payments.record']}><PaymentsQueue /></RequirePermission>} />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

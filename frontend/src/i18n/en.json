@@ -178,7 +178,8 @@
     "createdAt": "Registered on",
     "trainingHours": "Training hours",
     "theory": "Theory",
-    "practice": "Practice"
+    "practice": "Practice",
+    "pick": "Pick a student"
   },
   "accounts": {
     "createdTitle": "Account created",
@@ -230,6 +231,73 @@
     "price": "Licence price (setting)",
     "paidValid": "Paid (valid)",
     "remaining": "Remaining balance",
-    "onlyValidCount": "Only valid payments count."
+    "onlyValidCount": "Only valid payments count.",
+    "studentSub": "{{licence}} · Price {{price}} (setting)",
+    "paidOf": "{{paid}} of {{price}} paid",
+    "fullyPaid": "Your licence is fully paid. Thank you.",
+    "newOnline": "New online payment",
+    "amount": "Amount (MAD)",
+    "amountLabel": "Amount",
+    "amountHint": "For example 1500 or 1500.50",
+    "amountInvalid": "Enter an amount in MAD, for example 1500 or 1500.50.",
+    "amountPositive": "The amount must be more than 0.",
+    "amountTooHigh": "Amount too high. Remaining balance: {{remaining}}.",
+    "method": "Method",
+    "methods": {
+      "transfer": "Transfer",
+      "cash": "Cash"
+    },
+    "sources": {
+      "online": "Online",
+      "in_person": "In person"
+    },
+    "receipt": "Receipt",
+    "receiptAlt": "Uploaded payment receipt",
+    "sendForVerification": "Send for verification",
+    "sent": "Payment sent. The secretary will check the receipt.",
+    "history": "History",
+    "noneYet": "No payments yet.",
+    "viewReceipt": "View receipt",
+    "printable": "Printable receipt",
+    "printableShort": "Print",
+    "rejectionReason": "Reason for rejection",
+    "queueTitle": "Payment verification",
+    "queueSub": "{{n}} pending · oldest first",
+    "queueSubAll": "Online receipts and in-person payments.",
+    "filter": "Filter by status",
+    "tabs": {
+      "pending": "Pending",
+      "valid": "Valid",
+      "rejected": "Rejected"
+    },
+    "empty": {
+      "pending": "No receipt is waiting. Well done.",
+      "valid": "No valid payments yet.",
+      "rejected": "No rejected payments."
+    },
+    "student": "Student",
+    "sentOn": "Sent on",
+    "inPerson": "Record in-person payment",
+    "inPersonTitle": "Record an in-person payment",
+    "inPersonSub": "Saved directly as valid, with you as the verifier.",
+    "record": "Record payment",
+    "recorded": "Payment recorded as valid.",
+    "pickStudent": "Choose a student.",
+    "remainingFor": "Remaining balance: {{amount}}",
+    "selectOne": "Select a payment to see the receipt.",
+    "details": "Payment details",
+    "remainingBefore": "Remaining balance before",
+    "noReceipt": "No receipt (in-person payment).",
+    "openPdf": "Open the PDF receipt",
+    "openReceipt": "Open the receipt",
+    "rejectReasonLabel": "Reason for rejection (required if rejected)",
+    "rejectReasonPlaceholder": "For example: amount unreadable, receipt from another student…",
+    "reasonRequired": "Give a reason to reject this payment.",
+    "reject": "Reject",
+    "validate": "Valid",
+    "validated": "Payment marked as valid.",
+    "rejectedToast": "Payment rejected.",
+    "auditNote": "Validation saves your name and the time, and adds it to the audit log.",
+    "verifiedBy": "Verified by {{name}} on {{date}}"
   }
 }

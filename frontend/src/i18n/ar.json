@@ -178,7 +178,8 @@
     "createdAt": "تاريخ التسجيل",
     "trainingHours": "ساعات التكوين",
     "theory": "النظري",
-    "practice": "التطبيقي"
+    "practice": "التطبيقي",
+    "pick": "اختر تلميذا"
   },
   "accounts": {
     "createdTitle": "تم إنشاء الحساب",
@@ -230,6 +231,73 @@
     "price": "ثمن الرخصة (إعداد)",
     "paidValid": "المؤدى (المقبول)",
     "remaining": "المبلغ المتبقي",
-    "onlyValidCount": "تُحتسب الأداءات المقبولة فقط."
+    "onlyValidCount": "تُحتسب الأداءات المقبولة فقط.",
+    "studentSub": "{{licence}} · الثمن {{price}} (إعداد)",
+    "paidOf": "تم أداء {{paid}} من {{price}}",
+    "fullyPaid": "تم أداء ثمن الرخصة بالكامل. شكرا.",
+    "newOnline": "أداء جديد عبر الإنترنت",
+    "amount": "المبلغ (درهم)",
+    "amountLabel": "المبلغ",
+    "amountHint": "مثلا 1500 أو 1500.50",
+    "amountInvalid": "أدخل مبلغا بالدرهم، مثلا 1500 أو 1500.50.",
+    "amountPositive": "يجب أن يكون المبلغ أكبر من 0.",
+    "amountTooHigh": "المبلغ مرتفع جدا. المبلغ المتبقي: {{remaining}}.",
+    "method": "طريقة الأداء",
+    "methods": {
+      "transfer": "تحويل بنكي",
+      "cash": "نقدا"
+    },
+    "sources": {
+      "online": "عبر الإنترنت",
+      "in_person": "حضوريا"
+    },
+    "receipt": "الوصل",
+    "receiptAlt": "وصل الأداء المرفوع",
+    "sendForVerification": "إرسال للتحقق",
+    "sent": "تم إرسال الأداء. ستتحقق الكتابة من الوصل.",
+    "history": "السجل",
+    "noneYet": "لا توجد أداءات بعد.",
+    "viewReceipt": "عرض الوصل",
+    "printable": "وصل قابل للطباعة",
+    "printableShort": "طباعة",
+    "rejectionReason": "سبب الرفض",
+    "queueTitle": "التحقق من الأداءات",
+    "queueSub": "{{n}} في الانتظار · الأقدم أولا",
+    "queueSubAll": "الوصولات عبر الإنترنت والأداءات الحضورية.",
+    "filter": "التصفية حسب الحالة",
+    "tabs": {
+      "pending": "في الانتظار",
+      "valid": "المقبولة",
+      "rejected": "المرفوضة"
+    },
+    "empty": {
+      "pending": "لا توجد وصولات في الانتظار.",
+      "valid": "لا توجد أداءات مقبولة بعد.",
+      "rejected": "لا توجد أداءات مرفوضة."
+    },
+    "student": "التلميذ",
+    "sentOn": "تاريخ الإرسال",
+    "inPerson": "تسجيل أداء حضوري",
+    "inPersonTitle": "تسجيل أداء حضوري",
+    "inPersonSub": "يُسجَّل مباشرة كأداء مقبول وباسمك كمتحقق.",
+    "record": "تسجيل الأداء",
+    "recorded": "تم تسجيل الأداء كمقبول.",
+    "pickStudent": "اختر تلميذا.",
+    "remainingFor": "المبلغ المتبقي: {{amount}}",
+    "selectOne": "اختر أداء لعرض الوصل.",
+    "details": "تفاصيل الأداء",
+    "remainingBefore": "المتبقي قبل",
+    "noReceipt": "لا يوجد وصل (أداء حضوري).",
+    "openPdf": "فتح وصل PDF",
+    "openReceipt": "فتح الوصل",
+    "rejectReasonLabel": "سبب الرفض (إلزامي عند الرفض)",
+    "rejectReasonPlaceholder": "مثلا: المبلغ غير مقروء، وصل تلميذ آخر…",
+    "reasonRequired": "اذكر سببا لرفض هذا الأداء.",
+    "reject": "رفض",
+    "validate": "قبول",
+    "validated": "تم قبول الأداء.",
+    "rejectedToast": "تم رفض الأداء.",
+    "auditNote": "يحفظ القبول اسمك والوقت ويضيفه إلى سجل التدقيق.",
+    "verifiedBy": "تحقق منه {{name}} بتاريخ {{date}}"
   }
 }
