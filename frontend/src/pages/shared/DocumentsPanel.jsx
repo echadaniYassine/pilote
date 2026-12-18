@@ -66,10 +66,12 @@ export default function DocumentsPanel({ studentId, canUpload, canVerify, onChan
                   <p className="font-semibold">{row.label}</p>
                   {row.doc ? (
                     <p className="text-xs text-muted">
-                      <a href={row.doc.download_url} target="_blank" rel="noopener" className="font-medium text-primary underline-offset-2 hover:underline" dir="ltr">
-                        {row.doc.original_name}
-                      </a>{' '}
-                      · {formatBytes(row.doc.size, i18n.language)} · {formatDate(row.doc.created_at, i18n.language)}
+                      <bdi>
+                        <a href={row.doc.download_url} target="_blank" rel="noopener" className="font-medium text-primary underline-offset-2 hover:underline" dir="ltr">
+                          {row.doc.original_name}
+                        </a>
+                      </bdi>{' '}
+                      · <bdi>{formatBytes(row.doc.size, i18n.language)}</bdi> · <bdi>{formatDate(row.doc.created_at, i18n.language)}</bdi>
                     </p>
                   ) : (
                     <p className="text-xs text-muted">{t('documents.notUploaded')}</p>
