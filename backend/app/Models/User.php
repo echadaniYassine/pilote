@@ -20,6 +20,9 @@ class User extends Authenticatable implements HasLocalePreference
     /** @use HasFactory<UserFactory> */
     use HasFactory, HasRoles, Notifiable;
 
+    /** Roles and permissions always live on the session guard used by Sanctum SPA auth. */
+    protected string $guard_name = 'web';
+
     protected function casts(): array
     {
         return [

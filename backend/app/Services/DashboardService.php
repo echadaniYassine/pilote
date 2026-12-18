@@ -7,6 +7,7 @@ use App\Models\Exam;
 use App\Models\Lesson;
 use App\Models\Payment;
 use App\Models\Student;
+use App\Models\Ticket;
 
 class DashboardService
 {
@@ -30,7 +31,7 @@ class DashboardService
                 'payments' => Payment::where('status', 'pending')->count(),
                 'documents' => Document::where('status', 'pending')->count(),
                 'lessons' => Lesson::where('status', 'requested')->count(),
-                'tickets' => 0,
+                'tickets' => Ticket::where('status', 'open')->count(),
             ],
         ];
     }

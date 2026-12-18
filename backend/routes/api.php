@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\AuditLogController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Auth\PasswordResetController;
+use App\Http\Controllers\CertificateController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\ExamController;
@@ -10,8 +12,10 @@ use App\Http\Controllers\LessonController;
 use App\Http\Controllers\LicenceTypeController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\StudentController;
+use App\Http\Controllers\TicketController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\VehicleController;
 use Illuminate\Support\Facades\Route;
@@ -76,4 +80,20 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
     Route::get('/notifications', [NotificationController::class, 'index']);
     Route::post('/notifications/read-all', [NotificationController::class, 'readAll']);
     Route::post('/notifications/{id}/read', [NotificationController::class, 'read']);
+
+    // Certificate
+    Route::get('/students/{student}/certificate', [CertificateController::class, 'show']);
+    Route::get('/students/{student}/certificate/pdf', [CertificateController::class, 'pdf']);
+
+    // Support
+    Route::get('/tickets', [TicketController::class, 'index']);
+    Route::post('/tickets', [TicketController::class, 'store']);
+    Route::get('/tickets/{ticket}', [TicketController::class, 'show']);
+    Route::post('/tickets/{ticket}/replies', [TicketController::class, 'reply']);
+    Route::post('/tickets/{ticket}/close', [TicketController::class, 'close']);
+
+    // Permissions and audit
+    Route::get('/permissions', [PermissionController::class, 'index']);
+    Route::put('/roles/{role}/permissions', [PermissionController::class, 'update']);
+    Route::get('/audit-logs', [AuditLogController::class, 'index']);
 });

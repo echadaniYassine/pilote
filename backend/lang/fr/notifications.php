@@ -39,6 +39,10 @@ return [
         'title' => 'Documents manquants',
         'body' => 'Votre dossier n’est pas complet. Il manque : :documents.',
     ],
+    'ticket_answered' => [
+        'title' => 'Réponse du support',
+        'body' => 'Votre demande « :subject » a reçu une réponse.',
+    ],
     'reset_password' => [
         'subject' => 'Réinitialisez votre mot de passe',
         'line' => 'Vous recevez cet e-mail car une demande de réinitialisation du mot de passe a été faite pour votre compte.',

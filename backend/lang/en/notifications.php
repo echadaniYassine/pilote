@@ -39,6 +39,10 @@ return [
         'title' => 'Missing documents',
         'body' => 'Your file is not complete. Still needed: :documents.',
     ],
+    'ticket_answered' => [
+        'title' => 'Support reply',
+        'body' => 'Your request ":subject" has a new reply.',
+    ],
     'reset_password' => [
         'subject' => 'Reset your password',
         'line' => 'You are receiving this email because we received a password reset request for your account.',

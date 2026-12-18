@@ -35,6 +35,12 @@ class StudentPolicy
         return $user->can('students.create');
     }
 
+    /** Certificate: permission plus access to the file (a student only reaches his own). */
+    public function certificate(User $user, Student $student): bool
+    {
+        return $user->can('certificates.generate') && $this->view($user, $student);
+    }
+
     public static function owns(User $user, Student $student): bool
     {
         return $student->user_id === $user->id || $student->instructor_id === $user->id;
