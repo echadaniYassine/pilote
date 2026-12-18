@@ -127,7 +127,7 @@ E2E_CHROME=/usr/bin/google-chrome npx playwright test
 
 ## Not done yet
 
-- Deployment to alwaysdata (live demo link, mail check on the host).
+- Deployment to alwaysdata (live demo link, mail check on the host). Steps: [docs/deploy-alwaysdata.md](docs/deploy-alwaysdata.md).
 - Lighthouse scores have not been measured yet.
 - Not yet run against a real MySQL / MariaDB database (tests use SQLite).
 - The Arabic translations need review by a native speaker.
