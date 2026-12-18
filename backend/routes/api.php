@@ -1,16 +1,38 @@
 <?php
 
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\DocumentController;
+use App\Http\Controllers\LicenceTypeController;
+use App\Http\Controllers\SettingsController;
+use App\Http\Controllers\StudentController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
 
 Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
+    // Session and profile
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/me', [AuthController::class, 'me']);
     Route::put('/me/password', [AuthController::class, 'updatePassword']);
     Route::put('/me/locale', [AuthController::class, 'updateLocale']);
+    Route::get('/me/student', [StudentController::class, 'me']);
 
+    // Users and staff
     Route::apiResource('users', UserController::class)->except('show');
+
+    // Students and documents
+    Route::apiResource('students', StudentController::class)->except('destroy');
+    Route::get('/students/{student}/documents', [DocumentController::class, 'index']);
+    Route::post('/students/{student}/documents', [DocumentController::class, 'store']);
+    Route::get('/documents/{document}/download', [DocumentController::class, 'download']);
+    Route::post('/documents/{document}/verify', [DocumentController::class, 'verify']);
+
+    // Settings and licence types
+    Route::get('/settings', [SettingsController::class, 'show']);
+    Route::put('/settings', [SettingsController::class, 'update']);
+    Route::post('/settings/certificate/logo', [SettingsController::class, 'uploadLogo']);
+    Route::post('/settings/certificate/signature', [SettingsController::class, 'uploadSignature']);
+    Route::get('/licence-types', [LicenceTypeController::class, 'index']);
+    Route::put('/licence-types/{licence_type}', [LicenceTypeController::class, 'update']);
 });

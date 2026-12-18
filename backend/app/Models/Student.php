@@ -1,0 +1,120 @@
+<?php
+
+namespace App\Models;
+
+use App\Services\SettingsService;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+/** A student file: one user with the student role plus school data. */
+#[Fillable(['user_id', 'cin', 'phone', 'licence_type_id', 'instructor_id', 'status'])]
+class Student extends Model
+{
+    use HasFactory;
+
+    public const STATUSES = ['active', 'completed', 'archived'];
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function licenceType(): BelongsTo
+    {
+        return $this->belongsTo(LicenceType::class);
+    }
+
+    public function instructor(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'instructor_id');
+    }
+
+    public function documents(): HasMany
+    {
+        return $this->hasMany(Document::class);
+    }
+
+    /** Students the given user is allowed to see in lists. */
+    public function scopeVisibleTo(Builder $query, User $user): Builder
+    {
+        if ($user->can('students.view_all')) {
+            return $query;
+        }
+
+        if ($user->can('students.view_own')) {
+            return $query->where(function (Builder $q) use ($user) {
+                $q->where('students.user_id', $user->id)->orWhere('students.instructor_id', $user->id);
+            });
+        }
+
+        return $query->whereRaw('1 = 0');
+    }
+
+    public function scopeSearch(Builder $query, ?string $term): Builder
+    {
+        if (! $term) {
+            return $query;
+        }
+
+        return $query->where(function (Builder $q) use ($term) {
+            $q->where('cin', 'like', "%{$term}%")
+                ->orWhereHas('user', fn (Builder $u) => $u->where('name', 'like', "%{$term}%")->orWhere('email', 'like', "%{$term}%"));
+        });
+    }
+
+    /**
+     * Status of each required document type: valid if one upload was verified as valid,
+     * otherwise the status of the latest upload, or "missing".
+     *
+     * @return array<int, array{type: string, label: string, status: string}>
+     */
+    public function requiredDocumentStatuses(): array
+    {
+        $documents = $this->relationLoaded('documents') ? $this->documents : $this->documents()->get();
+
+        return array_map(function (array $required) use ($documents) {
+            $ofType = $documents->where('type', $required['type']);
+            $status = match (true) {
+                $ofType->contains('status', 'valid') => 'valid',
+                $ofType->isEmpty() => 'missing',
+                default => $ofType->sortByDesc('id')->first()->status,
+            };
+
+            return $required + ['status' => $status];
+        }, app(SettingsService::class)->requiredDocuments());
+    }
+
+    /** Complete when every required document has a verified, valid upload. */
+    public function isFileComplete(): bool
+    {
+        return collect($this->requiredDocumentStatuses())->every(fn ($doc) => $doc['status'] === 'valid');
+    }
+
+    /** @return array{price_cents: int, paid_cents: int, remaining_cents: int} */
+    public function balance(): array
+    {
+        $price = (int) ($this->licenceType?->price_cents ?? 0);
+        $paid = 0;
+
+        return [
+            'price_cents' => $price,
+            'paid_cents' => $paid,
+            'remaining_cents' => max(0, $price - $paid),
+        ];
+    }
+
+    /** @return array{theory_done: float|int, theory_required: int, practice_done: float|int, practice_required: int} */
+    public function hours(): array
+    {
+        return [
+            'theory_done' => 0,
+            'theory_required' => (int) ($this->licenceType?->theory_hours ?? 0),
+            'practice_done' => 0,
+            'practice_required' => (int) ($this->licenceType?->practice_hours ?? 0),
+        ];
+    }
+}
