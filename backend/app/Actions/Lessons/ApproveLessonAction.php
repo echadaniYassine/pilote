@@ -5,18 +5,20 @@ namespace App\Actions\Lessons;
 use App\Models\Lesson;
 use App\Models\User;
 use App\Models\Vehicle;
+use App\Notifications\LessonApproved;
+use App\Services\Notifier;
 use App\Services\LessonScheduler;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 class ApproveLessonAction
 {
-    public function __construct(private LessonScheduler $scheduler) {}
+    public function __construct(private LessonScheduler $scheduler, private Notifier $notifier) {}
 
     /** Assigns an instructor (and a vehicle for practice) after the double-booking check. */
     public function execute(Lesson $lesson, User $approver, ?int $instructorId, ?int $vehicleId): Lesson
     {
-        return DB::transaction(function () use ($lesson, $approver, $instructorId, $vehicleId) {
+        $lesson = DB::transaction(function () use ($lesson, $approver, $instructorId, $vehicleId) {
             $lesson = Lesson::query()->with('student')->lockForUpdate()->findOrFail($lesson->id);
 
             if ($lesson->status !== 'requested') {
@@ -44,5 +46,9 @@ class ApproveLessonAction
 
             return $lesson;
         });
+
+        $this->notifier->send($lesson->student->user, new LessonApproved($lesson));
+
+        return $lesson;
     }
 }

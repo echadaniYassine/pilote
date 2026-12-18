@@ -5,17 +5,20 @@ namespace App\Actions\Payments;
 use App\Models\Payment;
 use App\Models\Student;
 use App\Models\User;
+use App\Notifications\PaymentRejected;
+use App\Notifications\PaymentVerified;
 use App\Services\AuditLogger;
+use App\Services\Notifier;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 class VerifyPaymentAction
 {
-    public function __construct(private EnsureBalanceAllows $balance, private AuditLogger $audit) {}
+    public function __construct(private EnsureBalanceAllows $balance, private AuditLogger $audit, private Notifier $notifier) {}
 
     public function execute(Payment $payment, User $verifier, string $status, ?string $reason = null): Payment
     {
-        return DB::transaction(function () use ($payment, $verifier, $status, $reason) {
+        $payment = DB::transaction(function () use ($payment, $verifier, $status, $reason) {
             $payment = Payment::query()->lockForUpdate()->findOrFail($payment->id);
 
             if ($payment->status !== 'pending') {
@@ -44,5 +47,12 @@ class VerifyPaymentAction
 
             return $payment;
         });
+
+        $this->notifier->send(
+            $payment->student->user,
+            $payment->status === 'valid' ? new PaymentVerified($payment) : new PaymentRejected($payment),
+        );
+
+        return $payment;
     }
 }

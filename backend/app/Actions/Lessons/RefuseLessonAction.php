@@ -4,14 +4,18 @@ namespace App\Actions\Lessons;
 
 use App\Models\Lesson;
 use App\Models\User;
+use App\Notifications\LessonRefused;
+use App\Services\Notifier;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 class RefuseLessonAction
 {
+    public function __construct(private Notifier $notifier) {}
+
     public function execute(Lesson $lesson, User $staff, string $reason): Lesson
     {
-        return DB::transaction(function () use ($lesson, $staff, $reason) {
+        $lesson = DB::transaction(function () use ($lesson, $staff, $reason) {
             $lesson = Lesson::query()->lockForUpdate()->findOrFail($lesson->id);
 
             if ($lesson->status !== 'requested') {
@@ -22,5 +26,9 @@ class RefuseLessonAction
 
             return $lesson;
         });
+
+        $this->notifier->send($lesson->student->user, new LessonRefused($lesson));
+
+        return $lesson;
     }
 }

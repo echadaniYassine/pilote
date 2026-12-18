@@ -1,8 +1,8 @@
 <?php
 
-use Illuminate\Foundation\Inspiring;
-use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schedule;
 
-Artisan::command('inspire', function () {
-    $this->comment(Inspiring::quote());
-})->purpose('Display an inspiring quote');
+// Run `php artisan schedule:run` every minute from cron (see README).
+Schedule::command('reminders:exams')->dailyAt('08:00');
+Schedule::command('reminders:balances')->weeklyOn(1, '09:00');
+Schedule::command('reminders:documents')->weeklyOn(1, '09:30');

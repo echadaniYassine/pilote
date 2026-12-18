@@ -4,14 +4,18 @@ namespace App\Actions\Documents;
 
 use App\Models\Document;
 use App\Models\User;
+use App\Notifications\DocumentRejected;
+use App\Services\Notifier;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 class VerifyDocumentAction
 {
+    public function __construct(private Notifier $notifier) {}
+
     public function execute(Document $document, User $verifier, string $status, ?string $reason = null): Document
     {
-        return DB::transaction(function () use ($document, $verifier, $status, $reason) {
+        $document = DB::transaction(function () use ($document, $verifier, $status, $reason) {
             $document = Document::query()->lockForUpdate()->findOrFail($document->id);
 
             if ($document->status !== 'pending') {
@@ -27,5 +31,11 @@ class VerifyDocumentAction
 
             return $document;
         });
+
+        if ($document->status === 'rejected') {
+            $this->notifier->send($document->student->user, new DocumentRejected($document));
+        }
+
+        return $document;
     }
 }
