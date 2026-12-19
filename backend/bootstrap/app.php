@@ -24,6 +24,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Behind the host's HTTPS proxy (Render, alwaysdata...): trust its forwarded headers.
+        $middleware->trustProxies(at: '*');
         // Sanctum SPA cookie authentication (same origin).
         $middleware->statefulApi();
         $middleware->appendToGroup('api', SetLocale::class);
