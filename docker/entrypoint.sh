@@ -13,7 +13,10 @@ if [ -n "$SPACE_HOST" ]; then
   export SESSION_SAME_SITE="${SESSION_SAME_SITE:-none}"
 fi
 export APP_URL="${APP_URL:-${RENDER_EXTERNAL_URL:-http://localhost:${PORT}}}"
-export SANCTUM_STATEFUL_DOMAINS="${SANCTUM_STATEFUL_DOMAINS:-${RENDER_EXTERNAL_HOSTNAME:-localhost:${PORT}}}"
+# Without SANCTUM_STATEFUL_DOMAINS, Sanctum trusts the request's own host (same-origin SPA).
+if [ -n "$RENDER_EXTERNAL_HOSTNAME" ]; then
+  export SANCTUM_STATEFUL_DOMAINS="${SANCTUM_STATEFUL_DOMAINS:-$RENDER_EXTERNAL_HOSTNAME}"
+fi
 export FRONTEND_URL="${FRONTEND_URL:-$APP_URL}"
 
 # Accept a random base64 value (such as Render's generateValue) as the app key.

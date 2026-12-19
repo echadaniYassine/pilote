@@ -127,7 +127,7 @@ E2E_CHROME=/usr/bin/google-chrome npx playwright test
 
 ## Not done yet
 
-- The live demo on Render. Steps: [docs/deploy-render.md](docs/deploy-render.md).
+- The live demo (Docker image ready; steps in [docs/deploy.md](docs/deploy.md)).
 - Lighthouse scores have not been measured yet.
 - Not yet run against a real MySQL / MariaDB database (tests use SQLite).
 - The Arabic translations need review by a native speaker.
