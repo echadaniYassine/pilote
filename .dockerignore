@@ -1,0 +1,15 @@
+**/node_modules
+.git
+.github
+backend/vendor
+backend/.env
+backend/database/*.sqlite
+backend/public/spa
+backend/storage/logs/*
+backend/storage/framework/cache/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+backend/storage/app/private/*
+e2e
+docs
+backend/bootstrap/cache/*.php

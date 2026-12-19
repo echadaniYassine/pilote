@@ -1,0 +1,12 @@
+# Render Blueprint: one free web service built from the Dockerfile.
+services:
+  - type: web
+    name: pilote
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /up
+    autoDeploy: true
+    envVars:
+      - key: APP_KEY
+        generateValue: true
