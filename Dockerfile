@@ -33,7 +33,8 @@ RUN chmod +x /usr/local/bin/entrypoint \
     && useradd -m -u 1000 pilote \
     && mkdir -p storage/app/private storage/framework/cache storage/framework/sessions storage/framework/views storage/logs \
     && : > /etc/apache2/ports.conf \
-    && chown -R pilote:pilote storage bootstrap/cache database /var/run/apache2 /var/lock/apache2 /var/log/apache2
+    && sed -i -e 's#/var/run/apache2#/tmp/apache2/run#g' -e 's#/var/lock/apache2#/tmp/apache2/lock#g' -e 's#/var/log/apache2#/tmp/apache2/log#g' /etc/apache2/envvars \
+    && chown -R pilote:pilote storage bootstrap/cache database
 USER pilote
 ENV PORT=7860 \
     APACHE_RUN_USER=pilote \

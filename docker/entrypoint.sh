@@ -38,4 +38,7 @@ php artisan optimize
 # Reminders (exam, balance, documents) while the container is awake.
 php artisan schedule:work > /dev/null 2>&1 &
 
+# Apache's run, lock and log folders live in /tmp so an unprivileged user can create them.
+mkdir -p /tmp/apache2/run /tmp/apache2/lock /tmp/apache2/log
+
 exec apache2-foreground
