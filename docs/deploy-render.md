@@ -29,6 +29,6 @@ Every push to `main` redeploys automatically.
 
 ```bash
 docker build -t pilote .
-docker run -p 10000:10000 -e SESSION_SECURE_COOKIE=false pilote
-# open http://localhost:10000
+docker run -p 7860:7860 -e SESSION_SECURE_COOKIE=false pilote
+# open http://localhost:7860
 ```

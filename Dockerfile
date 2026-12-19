@@ -28,10 +28,16 @@ WORKDIR /var/www/backend
 COPY --from=vendor /app ./
 COPY --from=frontend /app/spa ./public/spa
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint
+# Runs as an unprivileged user (uid 1000, as Hugging Face Spaces require); Apache listens on $PORT.
 RUN chmod +x /usr/local/bin/entrypoint \
+    && useradd -m -u 1000 pilote \
     && mkdir -p storage/app/private storage/framework/cache storage/framework/sessions storage/framework/views storage/logs \
-    && chown -R www-data:www-data storage bootstrap/cache database
-ENV PORT=10000 \
+    && : > /etc/apache2/ports.conf \
+    && chown -R pilote:pilote storage bootstrap/cache database /var/run/apache2 /var/lock/apache2 /var/log/apache2
+USER pilote
+ENV PORT=7860 \
+    APACHE_RUN_USER=pilote \
+    APACHE_RUN_GROUP=pilote \
     APP_ENV=production \
     APP_DEBUG=false \
     APP_LOCALE=fr \
@@ -45,5 +51,5 @@ ENV PORT=10000 \
     MAIL_MAILER=log \
     MAIL_FROM_ADDRESS=noreply@pilote.demo \
     MAIL_FROM_NAME=Pilote
-EXPOSE 10000
+EXPOSE 7860
 ENTRYPOINT ["entrypoint"]

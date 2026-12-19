@@ -4,10 +4,14 @@
 set -e
 cd /var/www/backend
 
-# Apache's ports.conf would also listen on 80; keep only $PORT.
-: > /etc/apache2/ports.conf
-
-# Render gives the public URL and host name; use them unless set by hand.
+# Public URL: set APP_URL by hand, or let the host provide it
+# (Render: RENDER_EXTERNAL_URL, Hugging Face Spaces: SPACE_HOST).
+if [ -n "$SPACE_HOST" ]; then
+  export APP_URL="${APP_URL:-https://$SPACE_HOST}"
+  export SANCTUM_STATEFUL_DOMAINS="${SANCTUM_STATEFUL_DOMAINS:-$SPACE_HOST}"
+  # The Space page shows the app in an iframe on huggingface.co: allow the session cookie there.
+  export SESSION_SAME_SITE="${SESSION_SAME_SITE:-none}"
+fi
 export APP_URL="${APP_URL:-${RENDER_EXTERNAL_URL:-http://localhost:${PORT}}}"
 export SANCTUM_STATEFUL_DOMAINS="${SANCTUM_STATEFUL_DOMAINS:-${RENDER_EXTERNAL_HOSTNAME:-localhost:${PORT}}}"
 export FRONTEND_URL="${FRONTEND_URL:-$APP_URL}"
@@ -26,10 +30,9 @@ if [ "${DB_CONNECTION:-sqlite}" = "sqlite" ]; then
 fi
 
 php artisan migrate:fresh --seed --force
-chown -R www-data:www-data storage bootstrap/cache database
 php artisan optimize
 
 # Reminders (exam, balance, documents) while the container is awake.
-su -s /bin/sh www-data -c "php artisan schedule:work" > /dev/null 2>&1 &
+php artisan schedule:work > /dev/null 2>&1 &
 
 exec apache2-foreground
