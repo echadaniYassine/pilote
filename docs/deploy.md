@@ -36,3 +36,11 @@ docker build -t pilote .
 docker run -p 7860:7860 -e SESSION_SECURE_COOKIE=false pilote
 # open http://localhost:7860
 ```
+
+## Option: front end on Vercel, API elsewhere
+
+`frontend/vercel.json` builds the React app as a static site (`VERCEL=1` switches the Vite build to `dist/` at the root) and forwards `/api/*` and `/sanctum/*` to the Laravel host. The browser only talks to the Vercel address, so the Sanctum cookies stay first-party.
+
+1. Replace `BACKEND_HOST` in `frontend/vercel.json` with the API host (for example `pilote-xxxx.b4a.run`).
+2. On Vercel: **Add New → Project**, import the repo, set **Root Directory** to `frontend`.
+3. On the API host set `SANCTUM_STATEFUL_DOMAINS` to the Vercel host (for example `pilote.vercel.app`) and `APP_URL`/`FRONTEND_URL` to the Vercel address.

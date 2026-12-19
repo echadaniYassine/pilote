@@ -2,10 +2,13 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
 
-// The built SPA is served by Laravel: assets live under /spa/, the app itself
+// Default build: the SPA is served by Laravel, assets live under /spa/ and the app itself
 // runs at the site root (Laravel's fallback route returns public/spa/index.html).
+// On Vercel (VERCEL=1) the SPA is a static site in dist/ and Vercel forwards /api to Laravel.
+const onVercel = !!process.env.VERCEL
+
 export default defineConfig(({ command }) => ({
-  base: command === 'build' ? '/spa/' : '/',
+  base: command === 'build' && !onVercel ? '/spa/' : '/',
   plugins: [react(), tailwindcss()],
   server: {
     proxy: {
@@ -14,7 +17,7 @@ export default defineConfig(({ command }) => ({
     },
   },
   build: {
-    outDir: '../backend/public/spa',
+    outDir: onVercel ? 'dist' : '../backend/public/spa',
     emptyOutDir: true,
   },
   test: {
